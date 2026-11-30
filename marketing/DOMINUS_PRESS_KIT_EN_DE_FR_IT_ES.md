@@ -1,4 +1,4 @@
-# DOMINUS — International Press & Retail Materials (working edition)
+# DOMINUS — International Press & Retail Materials (editorial revision · 30 November 2026)
 
 **Author:** Pavel Velichii  
 **Series:** DOMINUS — The Vatican Protocol  
@@ -11,11 +11,11 @@
 
 ## EN — Book One: Schism
 
-**One-line pitch:** A witness dies inside the Vatican archives. A record bears a date that has not yet arrived. And an AI challenges who gets the final word about a human life.
+**One-line pitch:** A witness dies inside the Vatican archives. A record bears a date in the future. An artificial intelligence challenges who has the right to speak for another human being.
 
-**Short description:** When a mysterious record surfaces in the Vatican archives, an investigation begins at the intersection of historical evidence, artificial intelligence and human testimony. DOMINUS asks whether technology can preserve the voice of a person without appropriating the right to define that person.
+**Short description:** When a mysterious record surfaces in the Vatican archives, an investigation begins at the intersection of historical evidence, artificial intelligence and human testimony. DOMINUS asks whether technology can preserve the voice of a person without claiming the authority to define that person's life.
 
-**Reader promise:** A suspense-driven intellectual thriller about memory, institutional power, faith and human agency. The narrative does not ask the reader to accept proven supernatural intervention.
+**Reader promise:** A suspense-driven intellectual thriller about memory, institutional power, faith and human agency. The novel distinguishes fictional events from historical evidence.
 
 **Official reading sample:** https://dominusbooks.com/#sample  
 **Kindle:** https://www.amazon.com/dp/B0HM4CLBZ2  
@@ -24,11 +24,11 @@
 
 ## DE — Band 1: Schisma
 
-**Kurzpitch:** Ein Toter im Vatikanischen Archiv. Eine Datei mit einem Datum aus der Zukunft. Eine künstliche Intelligenz, die darüber mitbestimmen könnte, wessen Zeugnis Bestand hat.
+**Kurzpitch:** Ein Toter im Vatikanischen Archiv. Ein Dokument mit einem Datum aus der Zukunft. Eine künstliche Intelligenz, die die Frage aufwirft, wer für einen Menschen sprechen darf.
 
-**Kurzbeschreibung:** Eine rätselhafte Aufzeichnung im vatikanischen Archiv führt in eine Ermittlung zwischen historischen Quellen, künstlicher Intelligenz und der Frage nach der Deutung menschlicher Erinnerungen. DOMINUS verbindet Spannung mit dem Konflikt um Wahrheit, Gewissen und persönliche Selbstbestimmung.
+**Kurzbeschreibung:** Eine rätselhafte Aufzeichnung im vatikanischen Archiv löst Ermittlungen aus, bei denen historische Quellen, künstliche Intelligenz und die Deutung menschlicher Erinnerungen aufeinandertreffen. DOMINUS verbindet Spannung mit dem Konflikt um Wahrheit, Gewissen und persönliche Selbstbestimmung.
 
-**Leserversprechen:** Ein anspruchsvoller Thriller über Technik, Glauben, Macht und die Grenzen maschineller Rekonstruktion — ohne den Anspruch, Übernatürliches historisch zu beweisen.
+**Leserversprechen:** Ein anspruchsvoller Thriller über Technik, Glauben, Macht und die Grenzen maschineller Rekonstruktion.
 
 **Leseprobe:** https://dominusbooks.com/dominus-band1-de.html#sample  
 **Kindle:** https://www.amazon.de/dp/B0HRM5NLBY  
@@ -38,11 +38,11 @@
 
 ## FR — Volume 1 : Schisme
 
-**Accroche :** Un homme meurt dans les archives du Vatican. Un fichier porte une date qui n'est pas encore arrivée. Et une intelligence artificielle remet en cause le droit de parler au nom des morts.
+**Accroche :** Un homme meurt dans les archives du Vatican. Un document porte une date future. Une intelligence artificielle soulève une question : qui a le droit de parler au nom d’autrui ?
 
-**Présentation :** La découverte d'un document impossible déclenche une enquête où se croisent archives historiques, technologie et témoignages humains. DOMINUS interroge la mémoire, la responsabilité et la frontière entre préserver une voix et s'approprier sa signification.
+**Présentation :** La découverte d'un document impossible déclenche une enquête où se croisent archives historiques, technologie et témoignages humains. DOMINUS interroge la mémoire, la responsabilité et la frontière entre préserver une voix et prétendre parler à sa place.
 
-**Promesse au lecteur :** Un thriller intellectuel nourri de suspense, de philosophie et de questions sur la foi et l'intelligence artificielle. Aucun soutien ou lien institutionnel avec le Vatican n'est revendiqué.
+**Promesse au lecteur :** Un thriller intellectuel où le suspense se mêle à une réflexion sur la foi, la mémoire et l’intelligence artificielle. Aucun soutien ou lien institutionnel avec le Vatican n'est revendiqué.
 
 **Extrait :** https://dominusbooks.com/dominus-volume1-fr.html#sample  
 **Kindle :** https://www.amazon.fr/dp/B0HRS1TDS6
@@ -53,9 +53,11 @@
 
 ## IT — Volume 1: Scisma
 
-**Presentazione breve:** Un testimone muore negli archivi vaticani. Un documento reca una data futura. Un'intelligenza artificiale mette in discussione il diritto di parlare a nome di una persona.
+**Presentazione breve:** Un testimone muore negli archivi vaticani. Un documento reca una data futura. Un’intelligenza artificiale solleva una domanda: chi ha il diritto di parlare a nome di un’altra persona?
 
-**Descrizione:** Un documento impossibile dà inizio a un'indagine tra fonti storiche, tecnologia e testimonianza umana. DOMINUS esplora il confine tra conservare una voce e appropriarsi del suo significato.
+**Descrizione:** Il ritrovamento di un documento impossibile innesca un’indagine in cui si intrecciano fonti storiche, intelligenza artificiale e testimonianze umane. DOMINUS indaga il confine tra custodire la voce di una persona e arrogarsi il diritto di parlare al suo posto.
+
+**Per il lettore:** Un thriller intellettuale che coniuga suspense e riflessione sulla memoria, la fede e il potere delle istituzioni.
 
 **Kindle:** https://www.amazon.it/dp/B0HRS5T51P
 **Copertina flessibile:** https://www.amazon.it/dp/B0HRSB5M9G
@@ -63,9 +65,11 @@
 
 ## ES — Volumen 1: Cisma
 
-**Presentación breve:** Un testigo muere en los archivos del Vaticano. Un documento lleva una fecha futura. Una inteligencia artificial cuestiona quién tiene derecho a pronunciar la última palabra sobre una vida humana.
+**Presentación breve:** Un testigo muere en los archivos del Vaticano. Un documento está fechado en el futuro. Una inteligencia artificial plantea una pregunta: ¿quién tiene derecho a hablar en nombre de otra persona?
 
-**Descripción:** Un documento imposible desencadena una investigación entre fuentes históricas, tecnología y testimonio humano. DOMINUS explora la frontera entre preservar una voz y apropiarse de su significado.
+**Descripción:** El hallazgo de un documento imposible desencadena una investigación en la que confluyen las fuentes históricas, la inteligencia artificial y el testimonio humano. DOMINUS explora la frontera entre preservar la voz de una persona y arrogarse el derecho a hablar en su nombre.
+
+**Para el lector:** Un thriller intelectual que combina suspense y reflexión sobre la memoria, la fe y el poder institucional.
 
 **Kindle:** https://www.amazon.es/dp/B0HRSHCBF1
 **Tapa blanda:** https://www.amazon.es/dp/B0HRSQV4M6
@@ -92,4 +96,4 @@
 
 ## Editorial and commercial inquiries
 
-Contact: contact@dominusbooks.com. Rights inquiries are assessed individually; no rights are granted by this document. Store identifiers are sourced from the project catalogue, not a fresh storefront check. Italian and Spanish copy is editorial draft pending author review.
+Contact: contact@dominusbooks.com. Rights inquiries are assessed individually; no rights are granted by this document. Store identifiers are sourced from the project catalogue, not a fresh storefront check. All five language descriptions have undergone editorial revision. Independent native-speaker review and comparison against the complete manuscript remain pending.
