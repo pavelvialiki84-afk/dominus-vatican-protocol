@@ -376,3 +376,25 @@ section[id]{scroll-margin-top:90px}
 .gallery .world-feature-credit{display:block;margin-top:auto;padding-top:12px;border-top:1px solid #66573a60;color:#aaa99f;font:400 11px/1.55 Arial,Helvetica,sans-serif;letter-spacing:0;text-transform:none}
 .gallery .world-feature-credit a{color:#dac39e;text-decoration:underline;text-decoration-color:#b09870;text-underline-offset:2px}
 .gallery .world-feature-image img{filter:brightness(.87) saturate(.83);image-rendering:auto}
+
+
+/* DOMINUS WORLDWIDE — editorial social directory */
+#follow-dominus .market[aria-label]{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px!important;margin:28px 0 36px}
+#follow-dominus .market[aria-label] .btn{display:flex;align-items:center;justify-content:flex-start;gap:14px;min-height:88px;padding:18px;box-sizing:border-box;border:1px solid #a68b575e;border-radius:8px;background:linear-gradient(145deg,#222631,#10141c);color:#f3e5c9;text-align:left;text-transform:none;font:600 16px/1.3 Arial,sans-serif;letter-spacing:.015em;box-shadow:0 8px 24px #0003;transition:border-color .2s,transform .2s,background .2s}
+#follow-dominus .market[aria-label] .btn::before{display:grid;place-items:center;flex:0 0 44px;height:44px;border-radius:50%;background:#c9a76b16;border:1px solid #c9a76b55;color:#e5c58a;font:700 22px/1 Arial,sans-serif}
+#follow-dominus [data-outbound="youtube"]::before{content:"▶"}
+#follow-dominus [data-outbound="instagram"]::before{content:"◎"}
+#follow-dominus [data-outbound="threads"]::before{content:"@"}
+#follow-dominus [data-outbound="facebook"]::before{content:"f"}
+#follow-dominus [data-outbound="tiktok"]::before{content:"♪"}
+#follow-dominus [data-outbound="pinterest"]::before{content:"P"}
+#follow-dominus .market[aria-label] .btn:hover{border-color:#e5c58a;background:#292b31;transform:translateY(-3px)}
+#follow-dominus a:focus-visible,footer nav a:focus-visible{outline:2px solid #e5c58a;outline-offset:4px}
+#follow-dominus h3{margin-top:32px;color:#e5c58a;font-family:Georgia,serif}
+#follow-dominus [data-outbound="bookmagazin"]{border:1px solid #a68b57;border-radius:6px;background:#c9a76b12;color:#f3e5c9;padding:14px 22px}
+footer nav[aria-label]{border-top:1px solid #a68b573b;gap:8px!important;justify-content:center}
+footer nav[aria-label] a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid #a68b574d;border-radius:5px;color:#e5c58a;text-decoration:none;font:500 13px/1.3 Arial,sans-serif}
+footer nav[aria-label] a:hover{background:#c9a76b16;border-color:#e5c58a}
+@media(max-width:760px){#follow-dominus .market[aria-label]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){#follow-dominus .market[aria-label]{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#follow-dominus .market[aria-label] .btn{transition:none}#follow-dominus .market[aria-label] .btn:hover{transform:none}}
