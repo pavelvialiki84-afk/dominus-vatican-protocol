@@ -1,11 +1,11 @@
-/* DOMINUS site soundtrack: attempt to start immediately on entry.
+/* DOMINUS site soundtrack: opt-in playback only.
    Browser autoplay policy may deny audible play until visitor interacts.
    This audio module does not transmit data. Website analytics is in analytics.js. */
 (()=>{'use strict';
  const soundtrack=new Audio('assets/dominus-score.mp3');
- soundtrack.preload='auto';
+ soundtrack.preload='none';
  soundtrack.loop=true;
- soundtrack.volume=.28;
+ soundtrack.volume=.18;
  const globalButton=document.querySelector('[data-site-audio]');
  const trailer=document.querySelector('.trailer');
  const replay=trailer?.querySelector('[data-play]');
@@ -14,7 +14,7 @@
  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches??false;
  const dataSaver=!!navigator.connection?.saveData;
  let timer;
- let userPaused=false;
+ let userPaused=true;
  if(video){video.muted=true;video.defaultMuted=true;}
  const showSound=(playing,blocked=false)=>{
    if(globalButton){
@@ -50,6 +50,8 @@
  trailerSound?.addEventListener('click',toggleSound);
  soundtrack.addEventListener('ended',()=>{if(!userPaused)void startSound();});
  soundtrack.addEventListener('error',()=>{if(globalButton){globalButton.textContent='♪ Audio unavailable';globalButton.disabled=true;}});
+ document.querySelectorAll('iframe[src*="youtube"], a[href*="youtube.com/watch"], [data-play]').forEach(el=>{el.addEventListener('pointerdown',()=>{userPaused=true;soundtrack.pause();showSound(false,false);});});
+ window.addEventListener('blur',()=>{if(document.activeElement?.tagName==='IFRAME'){userPaused=true;soundtrack.pause();showSound(false,false);}});
  const stopTrailer=()=>{if(!trailer)return;trailer.classList.remove('playing');video?.pause();clearTimeout(timer);};
  const playTrailer=()=>{
    if(!trailer)return;
@@ -70,9 +72,8 @@
    const observer=new IntersectionObserver(entries=>{if(entries[0]?.intersectionRatio<.12)stopTrailer();},{threshold:[0,.12,.4]});
    observer.observe(trailer);
  }
- // Start background music on entry if permitted by this browser.
- // If it blocks audible autoplay, the visible button offers one-tap activation.
- void startSound();
+ // Audio starts only after an explicit visitor action.
+ showSound(false,true);
  document.addEventListener('visibilitychange',()=>{
    if(document.hidden){soundtrack.pause();stopTrailer();}
    else if(!userPaused)void startSound();
