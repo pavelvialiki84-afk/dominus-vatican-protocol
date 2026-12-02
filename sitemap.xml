@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://dominusbooks.com/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://dominusbooks.com/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://dominusbooks.com/dominus-band1-de.html" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://dominusbooks.com/dominus-volume1-fr.html" />
@@ -12,7 +12,7 @@
   </url>
   <url>
     <loc>https://dominusbooks.com/dominus-band1-de.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://dominusbooks.com/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://dominusbooks.com/dominus-band1-de.html" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://dominusbooks.com/dominus-volume1-fr.html" />
@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://dominusbooks.com/dominus-volume1-fr.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://dominusbooks.com/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://dominusbooks.com/dominus-band1-de.html" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://dominusbooks.com/dominus-volume1-fr.html" />
@@ -32,7 +32,7 @@
   </url>
   <url>
     <loc>https://dominusbooks.com/dominus-volume1-it.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://dominusbooks.com/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://dominusbooks.com/dominus-band1-de.html" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://dominusbooks.com/dominus-volume1-fr.html" />
@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://dominusbooks.com/dominus-volumen1-es.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://dominusbooks.com/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://dominusbooks.com/dominus-band1-de.html" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://dominusbooks.com/dominus-volume1-fr.html" />
@@ -52,7 +52,7 @@
   </url>
   <url>
     <loc>https://dominusbooks.com/editions.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://dominusbooks.com/read.html</loc>
@@ -60,27 +60,33 @@
   </url>
   <url>
     <loc>https://dominusbooks.com/author.html</loc>
+    <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://dominusbooks.com/author.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://dominusbooks.com/autor-de.html" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://dominusbooks.com/auteur-fr.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://dominusbooks.com/autore-it.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://dominusbooks.com/autor-es.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dominusbooks.com/author.html" />
-    <lastmod>2026-11-20</lastmod>
   </url>
   <url>
     <loc>https://dominusbooks.com/autor-de.html</loc>
+    <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://dominusbooks.com/author.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://dominusbooks.com/autor-de.html" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://dominusbooks.com/auteur-fr.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://dominusbooks.com/autore-it.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://dominusbooks.com/autor-es.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dominusbooks.com/author.html" />
-    <lastmod>2026-11-20</lastmod>
   </url>
   <url>
     <loc>https://dominusbooks.com/auteur-fr.html</loc>
+    <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://dominusbooks.com/author.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://dominusbooks.com/autor-de.html" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://dominusbooks.com/auteur-fr.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://dominusbooks.com/autore-it.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://dominusbooks.com/autor-es.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dominusbooks.com/author.html" />
-    <lastmod>2026-11-20</lastmod>
   </url>
   <url>
     <loc>https://dominusbooks.com/dossier.html</loc>
@@ -111,5 +117,25 @@
   <url><loc>https://dominusbooks.com/faith-and-machine-ethics.html</loc></url>
   <url><loc>https://dominusbooks.com/world-of-dominus-guide.html</loc></url>
   <url><loc>https://dominusbooks.com/press-rights.html</loc><lastmod>2026-11-30</lastmod></url>
+  <url>
+    <loc>https://dominusbooks.com/autore-it.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dominusbooks.com/author.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://dominusbooks.com/autor-de.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dominusbooks.com/auteur-fr.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://dominusbooks.com/autore-it.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://dominusbooks.com/autor-es.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dominusbooks.com/author.html" />
+  </url>
+  <url>
+    <loc>https://dominusbooks.com/autor-es.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dominusbooks.com/author.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://dominusbooks.com/autor-de.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dominusbooks.com/auteur-fr.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://dominusbooks.com/autore-it.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://dominusbooks.com/autor-es.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dominusbooks.com/author.html" />
+  </url>
 </urlset>
 
