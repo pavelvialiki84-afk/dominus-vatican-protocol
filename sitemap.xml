@@ -8,6 +8,7 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://dominusbooks.com/dominus-volume1-fr.html" />
     <xhtml:link rel="alternate" hreflang="it" href="https://dominusbooks.com/dominus-volume1-it.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://dominusbooks.com/dominus-volumen1-es.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dominusbooks.com/dominus-kniga1-ru.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dominusbooks.com/" />
   </url>
   <url>
@@ -18,6 +19,7 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://dominusbooks.com/dominus-volume1-fr.html" />
     <xhtml:link rel="alternate" hreflang="it" href="https://dominusbooks.com/dominus-volume1-it.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://dominusbooks.com/dominus-volumen1-es.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dominusbooks.com/dominus-kniga1-ru.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dominusbooks.com/" />
   </url>
   <url>
@@ -28,6 +30,7 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://dominusbooks.com/dominus-volume1-fr.html" />
     <xhtml:link rel="alternate" hreflang="it" href="https://dominusbooks.com/dominus-volume1-it.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://dominusbooks.com/dominus-volumen1-es.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dominusbooks.com/dominus-kniga1-ru.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dominusbooks.com/" />
   </url>
   <url>
@@ -38,6 +41,7 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://dominusbooks.com/dominus-volume1-fr.html" />
     <xhtml:link rel="alternate" hreflang="it" href="https://dominusbooks.com/dominus-volume1-it.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://dominusbooks.com/dominus-volumen1-es.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dominusbooks.com/dominus-kniga1-ru.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dominusbooks.com/" />
   </url>
   <url>
@@ -48,6 +52,7 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://dominusbooks.com/dominus-volume1-fr.html" />
     <xhtml:link rel="alternate" hreflang="it" href="https://dominusbooks.com/dominus-volume1-it.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://dominusbooks.com/dominus-volumen1-es.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dominusbooks.com/dominus-kniga1-ru.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dominusbooks.com/" />
   </url>
   <url>
@@ -136,6 +141,17 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://dominusbooks.com/autore-it.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://dominusbooks.com/autor-es.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dominusbooks.com/author.html" />
+  </url>
+  <url>
+    <loc>https://dominusbooks.com/dominus-kniga1-ru.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dominusbooks.com/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://dominusbooks.com/dominus-band1-de.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dominusbooks.com/dominus-volume1-fr.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://dominusbooks.com/dominus-volume1-it.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://dominusbooks.com/dominus-volumen1-es.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dominusbooks.com/dominus-kniga1-ru.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dominusbooks.com/" />
   </url>
 </urlset>
 
