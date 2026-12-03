@@ -9,7 +9,8 @@ PAGES = {"en":("index.html",ROOT),
          "de":("dominus-band1-de.html",ROOT+"dominus-band1-de.html"),
          "fr":("dominus-volume1-fr.html",ROOT+"dominus-volume1-fr.html"),
          "it":("dominus-volume1-it.html",ROOT+"dominus-volume1-it.html"),
-         "es":("dominus-volumen1-es.html",ROOT+"dominus-volumen1-es.html")}
+         "es":("dominus-volumen1-es.html",ROOT+"dominus-volumen1-es.html"),
+         "ru":("dominus-kniga1-ru.html",ROOT+"dominus-kniga1-ru.html")}
 NS={"s":"http://www.sitemaps.org/schemas/sitemap/0.9",
     "x":"http://www.w3.org/1999/xhtml"}
 class HeadLinks(HTMLParser):
@@ -35,7 +36,10 @@ for language,(filename,url) in PAGES.items():
     assert alternates==expected,f"{filename}: hreflang links differ from sitemap"
 AUTHOR = {"en":("author.html",ROOT+"author.html"),
           "de":("autor-de.html",ROOT+"autor-de.html"),
-          "fr":("auteur-fr.html",ROOT+"auteur-fr.html")}
+          "fr":("auteur-fr.html",ROOT+"auteur-fr.html"),
+          "it":("autore-it.html",ROOT+"autore-it.html"),
+          "es":("autor-es.html",ROOT+"autor-es.html"),
+          "ru":("autor-ru.html",ROOT+"autor-ru.html")}
 auth_expected = {(language,url) for language,(_,url) in AUTHOR.items()} | {("x-default",ROOT+"author.html")}
 for language,(filename,url) in AUTHOR.items():
     assert url in found, f"Author URL missing: {url}"
