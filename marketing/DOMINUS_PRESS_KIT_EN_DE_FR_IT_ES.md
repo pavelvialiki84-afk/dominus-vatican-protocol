@@ -1,13 +1,23 @@
-# DOMINUS — International Press & Retail Materials (editorial revision · 30 November 2026)
+# DOMINUS — International Press & Retail Materials (editorial revision · 3 December 2026)
 
 **Author:** Pavel Velichii  
 **Series:** DOMINUS — The Vatican Protocol  
 **Genre:** Intellectual techno-thriller / speculative fiction  
-**Language editions:** English · Deutsch · Français · Italiano · Español  
+**Language editions:** English · Deutsch · Français · Italiano · Español · Русский  
 **Rights & legal note:** Independent work of fiction; not affiliated with or endorsed by the Vatican.  
 **Publication metadata:** Direct links below reflect confirmed identifiers in the existing publishing project; verify marketplace status before any press outreach.
 
 ---
+
+## Author and series
+
+Pavel Velichii — historian, theologian, researcher and author. He spent approximately fifteen years in Rome, earned an academic degree in history at the Pontifical Oriental Institute and pursued studies in Christian archaeology and international law. Author of a historical study of Makarios III and twentieth-century Cyprus.
+
+DOMINUS is planned as six novels in three duologies. Start with Book One: Schism; Book Two is forthcoming. See https://dominusbooks.com/editions.html#reading-order for the reading order.
+
+**Author profile:** https://dominusbooks.com/author.html  
+**Press & rights:** https://dominusbooks.com/press-rights.html  
+**Official trailer:** https://www.youtube.com/watch?v=NPSpr6fZ6mk
 
 ## EN — Book One: Schism
 
@@ -77,11 +87,22 @@
 
 ---
 
+## RU — Книга 1: Раскол
+
+**Краткий питч:** В закрытом архиве Ватикана появляется файл с датой из будущего. Архивист погибает. Кто вправе говорить от имени человека, если машина способна восстановить его свидетельство?
+
+**Аннотация:** Рим, 2035 год. Богослов Рафаэль Коста и специалист по измерениям Луиза Баррос пытаются восстановить цепочку событий, ведущую от исторических документов к исследованиям искусственного интеллекта. Их расследование ставит вопрос о границах человеческой памяти, веры и власти технологий.
+
+**Читать:** https://author.today/work/656684  
+**Официальная страница:** https://dominusbooks.com/dominus-kniga1-ru.html
+
+---
+
 ## Media assets and usage notes
 
 - Site assets in the repository: `assets/cover-en-600.jpg`, `assets/hero-vatican.webp`, `assets/illustrations/`, `assets/dominus-trailer.mp4`, `assets/dominus-score.mp3`.
 - These are **web previews**, not all production-grade press originals. Do not distribute them as high-resolution art or print files.
-- Before external outreach, retrieve approved full-resolution front covers for all five languages, check image licenses, confirm author photo and short approved biography, and establish a verified contact address.
+- Public web previews include the [Russian cover](https://dominusbooks.com/assets/DOMINUS_Raskol_GooglePlay_Cover.jpg) and two author photographs on the [author page](https://dominusbooks.com/author.html). Confirm reuse permission and resolution for each proposed external publication.
 - Distinguish factual Vatican photographs from fictional illustration. Do not present synthetic portraits as real people or fictional incidents as historical events.
 - For social distribution, disclose AI-generated media wherever required by platform policies.
 
@@ -90,10 +111,10 @@
 1. Author verifies the final back-cover descriptions, proper names, spelling and series nomenclature.
 2. Verify KDP store links and exact live formats for each country; confirm current storefront availability independently.
 3. Approve author bio, portrait, publisher imprint, contact address and any legal information before publishing externally.
-4. Prepare five 1600×2560+ book-front assets and a 300dpi print-ready press ZIP.
+4. Prepare approved book-front assets for all six languages where available and a 300dpi print-ready press ZIP.
 5. Do not invent testimonials, bestseller ranks, review counts, awards or institutional partnerships.
 6. Use UTM-tagged links to official landing pages for promotion; do not mistake outbound clicks for sales.
 
 ## Editorial and commercial inquiries
 
-Contact: contact@dominusbooks.com. Rights inquiries are assessed individually; no rights are granted by this document. Store identifiers are sourced from the project catalogue, not a fresh storefront check. All five language descriptions have undergone editorial revision. Independent native-speaker review and comparison against the complete manuscript remain pending.
+Contact: contact@dominusbooks.com. Rights inquiries are assessed individually; no rights are granted by this document. Store identifiers are sourced from the project catalogue, not a fresh storefront check. The six language descriptions are available for editorial use, subject to the checks above. Independent native-speaker review and comparison against the complete manuscript remain pending.
