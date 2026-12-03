@@ -33,7 +33,8 @@ for(const filename of pages){
       }
     }
     if(result.heroBuy.length<2)bad.push('Hero missing sample/purchase actions');
-    if(result.navLanguages.length!==6 || !result.navLanguages.includes('dominus-kniga1-ru.html'))bad.push('Language navigation missing');
+    const expectedLanguages=['./','dominus-band1-de.html','dominus-volume1-fr.html','dominus-volume1-it.html','dominus-volumen1-es.html','dominus-kniga1-ru.html','dominus-deel1-nl.html'];
+    if(result.navLanguages.length!==expectedLanguages.length || expectedLanguages.some(h=>!result.navLanguages.includes(h)))bad.push('Language navigation mismatch: '+result.navLanguages.join(','));
     if(!result.canonical?.startsWith('https://dominusbooks.com/'))bad.push('Wrong canonical domain');
     if(!result.navVisible)bad.push('Section navigation is hidden');
     if(!result.email)bad.push('Contact email link missing');
