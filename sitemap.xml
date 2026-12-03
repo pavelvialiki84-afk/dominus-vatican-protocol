@@ -169,5 +169,9 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://dominusbooks.com/autor-ru.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dominusbooks.com/author.html" />
   </url>
+  <url>
+    <loc>https://dominusbooks.com/cinematic-studio.html</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
 </urlset>
 
