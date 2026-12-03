@@ -33,8 +33,8 @@
       if(state.headline!=='Pavel Velichii')issues.push('missing approved author name');
       if(!state.title.includes('Pavel Velichii'))issues.push('title missing author');
       if(!state.canonical?.endsWith('/'+file))issues.push('canonical mismatch');
-      if(state.availableLang.join(',')!=='EN,DE,FR')issues.push('language navigation missing');
-      if(state.editLinks.length!==3)issues.push('3-language books navigation missing');
+      if(state.availableLang.join(',')!=='EN,DE,FR,IT,ES,RU')issues.push('language navigation missing');
+      if(state.editLinks.length!==6)issues.push('Six-language books navigation missing');
       if(!state.imageLoaded)issues.push('cover preview failed');
       if(state.main!==1||state.headings.length<3)issues.push('profile content incomplete');
       if(state.links.length)issues.push('empty navigation link');
