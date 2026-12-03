@@ -2,7 +2,7 @@
    Browser autoplay policy may deny audible play until visitor interacts.
    This audio module does not transmit data. Website analytics is in analytics.js. */
 (()=>{'use strict';
- const soundtrack=new Audio('assets/dominus-score.mp3');
+ const soundtrack=new Audio('assets/sonican-gregorian-choir-ceremonial-pray-574154.mp3');
  soundtrack.preload='none';
  soundtrack.loop=true;
  soundtrack.volume=.18;
