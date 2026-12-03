@@ -33,7 +33,7 @@ for(const filename of pages){
       }
     }
     if(result.heroBuy.length<2)bad.push('Hero missing sample/purchase actions');
-    if(result.navLanguages.length!==5)bad.push('Language navigation missing');
+    if(result.navLanguages.length!==6 || !result.navLanguages.includes('dominus-kniga1-ru.html'))bad.push('Language navigation missing');
     if(!result.canonical?.startsWith('https://dominusbooks.com/'))bad.push('Wrong canonical domain');
     if(!result.navVisible)bad.push('Section navigation is hidden');
     if(!result.email)bad.push('Contact email link missing');
