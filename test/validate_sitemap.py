@@ -53,7 +53,7 @@ for language,(filename,url) in AUTHOR.items():
     alts={(tag.get("hreflang"),tag.get("href")) for tag in parser.links if tag.get("rel")=="alternate"}
     assert alts==auth_expected, f"Wrong alternate pages in {filename}"
 # Confirm that editorial and compliance pages are discoverable under canonical domain.
-for filename in ("who-owns-the-truth.html", "analytics-privacy.html", "read.html", "editions.html", "press-rights.html", "cinematic-studio.html", "authors-journal.html", "words-of-wisdom.html", "readers-club.html", "historical-research.html"):
+for filename in ("who-owns-the-truth.html", "analytics-privacy.html", "read.html", "editions.html", "press-rights.html", "cinematic-studio.html", "authors-journal.html", "words-of-wisdom.html", "readers-club.html", "historical-research.html", "international-press-kit.html"):
     url = ROOT + filename
     assert url in found, f"Missing published page in sitemap: {url}"
     parser = HeadLinks()
