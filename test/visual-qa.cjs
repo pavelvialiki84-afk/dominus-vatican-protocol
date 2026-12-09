@@ -11,11 +11,11 @@ for(const filename of pages){
     const response=await page.goto(base+filename,{waitUntil:'domcontentloaded',timeout:15000});
     if(!response||response.status()!==200)bad.push('HTTP status is not 200');
     const result=await page.evaluate(async()=>{
-      await Promise.all(Array.from(document.querySelectorAll('.gallery img,.world-feature-card img,.cast-film img,.dossier-portrait img,.book-cover-image')).map(async img=>{img.loading='eager';try{await img.decode();}catch(_e){}}));
+      await Promise.all(Array.from(document.querySelectorAll('.gallery img,.world-feature-card img,.story-reel__frame img,.cast-film img,.dossier-portrait img,.book-cover-image')).map(async img=>{img.loading='eager';try{await img.decode();}catch(_e){}}));
       const box=el=>{const b=el.getBoundingClientRect();return {x:b.x,y:b.y,width:b.width,height:b.height,right:b.right,bottom:b.bottom}};
       const select=s=>Array.from(document.querySelectorAll(s)).map(box);
-      const images=Array.from(document.querySelectorAll('.gallery img,.cast-film img,.dossier-portrait img,.book-cover-image'));
-      return {viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,gallery:select('.gallery > .visual'),cast:select('.cast-film > figure'),dossiers:select('#characters .character-grid > article'),brokenImages:images.filter(i=>!i.complete||i.naturalWidth===0).map(i=>i.getAttribute('src')),imageSizes:images.map(i=>({src:i.getAttribute('src'),width:i.naturalWidth,height:i.naturalHeight})),bookCover:select('.book-cover-image'),portraitSources:Array.from(document.querySelectorAll('.cast-film img,.dossier-portrait img')).map(i=>i.getAttribute('src')),sceneSources:Array.from(document.querySelectorAll('.gallery > .visual.illustrated img,.world-feature-card img')).map(i=>i.getAttribute('src')),allBuy:Array.from(document.querySelectorAll('a[href*="amazon."]')).map(a=>a.getAttribute('href')),heroBuy:Array.from(document.querySelectorAll('.hero .buttons a')).map(a=>a.getAttribute('href')),printBuy:Array.from(document.querySelectorAll('#edition .market a')).map(a=>a.getAttribute('href')),mobileBuy:document.querySelector('.mobile-buy-link')?.getAttribute('href'),navLanguages:Array.from(document.querySelectorAll('nav.lang a')).map(a=>a.getAttribute('href')),navVisible:Array.from(document.querySelectorAll('nav.toplinks a')).every(a=>getComputedStyle(a).display!=='none'&&a.getBoundingClientRect().height>0),email:!!document.querySelector('a[href="mailto:contact@dominusbooks.com"]'),canonical:document.querySelector('link[rel="canonical"]')?.href,styles: getComputedStyle(document.querySelector('.gallery')).gridTemplateColumns};
+      const images=Array.from(document.querySelectorAll('.gallery img,.story-reel__frame img,.cast-film img,.dossier-portrait img,.book-cover-image'));
+      return {viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,gallery:select('.gallery > .visual'),cast:select('.cast-film > figure'),dossiers:select('#characters .character-grid > article'),brokenImages:images.filter(i=>!i.complete||i.naturalWidth===0).map(i=>i.getAttribute('src')),imageSizes:images.map(i=>({src:i.getAttribute('src'),width:i.naturalWidth,height:i.naturalHeight})),bookCover:select('.book-cover-image'),portraitSources:Array.from(document.querySelectorAll('.cast-film img,.dossier-portrait img')).map(i=>i.getAttribute('src')),sceneSources:Array.from(document.querySelectorAll('.gallery > .visual.illustrated img,.world-feature-card img,.story-reel__frame img')).map(i=>i.getAttribute('src')),allBuy:Array.from(document.querySelectorAll('a[href*="amazon."]')).map(a=>a.getAttribute('href')),heroBuy:Array.from(document.querySelectorAll('.hero .buttons a')).map(a=>a.getAttribute('href')),printBuy:Array.from(document.querySelectorAll('#edition .market a')).map(a=>a.getAttribute('href')),mobileBuy:document.querySelector('.mobile-buy-link')?.getAttribute('href'),navLanguages:Array.from(document.querySelectorAll('nav.lang a')).map(a=>a.getAttribute('href')),navVisible:Array.from(document.querySelectorAll('nav.toplinks a')).every(a=>getComputedStyle(a).display!=='none'&&a.getBoundingClientRect().height>0),email:!!document.querySelector('a[href="mailto:contact@dominusbooks.com"]'),canonical:document.querySelector('link[rel="canonical"]')?.href,styles: getComputedStyle(document.querySelector('.gallery')).gridTemplateColumns};
     });
     if(result.documentWidth>width+3)bad.push('Horizontal overflow '+result.documentWidth);
     const expectedGalleryCount=filename==='index.html'?3:6;
@@ -53,6 +53,29 @@ for(const filename of pages){
     if(JSON.stringify(actualScenes)!==JSON.stringify(expectedScenes))bad.push('Wrong illustrated scene sources: '+actualScenes.join(','));
     if(result.brokenImages.length)bad.push('Missing artwork: '+result.brokenImages.join(','));
     if(filename!=='index.html' && (result.bookCover.length!==1 || Math.abs(result.bookCover[0].width/result.bookCover[0].height-0.625)>.04))bad.push('Book cover is broken, cropped, or missing');
+    if(filename==='index.html'){
+      const reel=page.locator('#story-scenes');
+      const screen=await reel.locator('.story-reel__screen').boundingBox();
+      if(!screen||screen.x<0||screen.x+screen.width>width+1||screen.height<300)bad.push('Story reel does not fit its viewport');
+      const selected=reel.locator('[data-reel-select]');
+      const play=await reel.getByRole('button',{name:'Play automatic scene changes'}).count();
+      if(await selected.count()!==3||play!==1)bad.push('Story reel controls missing, or autoplay active in reduced motion');
+      else{
+        for(let n=0;n<3;n++){
+          const control=selected.nth(n), controlBox=await control.boundingBox();
+          if(!controlBox||controlBox.height<44||controlBox.width<44)bad.push('Story reel tap target below 44px');
+          await control.focus();
+          await page.keyboard.press('Enter');
+          await page.waitForFunction(i=>document.querySelectorAll('[data-reel-select]')[i].getAttribute('aria-pressed')==='true',n,{timeout:5000});
+          const frame=reel.locator('.story-reel__frame.is-active');
+          if(await frame.count()!==1 || await frame.getAttribute('aria-hidden')!=='false')bad.push('Story reel selected scene not exposed');
+          const animation=await frame.evaluate(e=>[getComputedStyle(e).transitionDuration,getComputedStyle(e.querySelector('img')).animationName]);
+          if(animation[0]!=='0s'||animation[1]!=='none')bad.push('Story reel ignores reduced-motion preference');
+        }
+        const read=reel.getByRole('link',{name:'Read the opening chapter'});
+        if(await read.getAttribute('href')!=='#sample')bad.push('Story reel link to opening excerpt missing');
+      }
+    }
     if(width===375||width===1440)await page.screenshot({path:'test/screenshots/'+filename.replace('.html','')+'-'+width+'.png',fullPage:true,timeout:20000});
     console.log(JSON.stringify({page:filename,width,status:bad.length?'FAIL':'PASS',columns:result.styles,galleryCount:result.gallery.length,documentWidth:result.documentWidth,brokenImages:result.brokenImages,issues:bad}));
     failures+=bad.length;
