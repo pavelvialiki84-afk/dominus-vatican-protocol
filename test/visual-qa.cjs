@@ -82,8 +82,51 @@ for(const filename of pages){
     await page.close();
   }
 }
+// Check the Italian and Spanish reader journeys in the same visual QA run.
+for(const market of [
+  {lang:'it',book:'dominus-volume1-it.html',story:'the-lost-protocol-it.html',kindle:'https://www.amazon.it/dp/B0HRS5T51P',paper:'https://www.amazon.it/dp/B0HRSB5M9G',end:'.story-cover',storyBuy:false},
+  {lang:'es',book:'dominus-volumen1-es.html',story:'the-lost-protocol-es.html',kindle:'https://www.amazon.es/dp/B0HRSHCBF1',paper:'https://www.amazon.es/dp/B0HRSQV4M6',end:'#cisma',storyBuy:true},
+]){
+  for(const width of widths){
+    const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+    try{
+      const assert=(ok,message)=>{if(!ok)throw new Error(message);};
+      const checkPage=async()=>{
+        assert(await page.locator('html').getAttribute('lang')===market.lang,'incorrect document language');
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'horizontal overflow');
+      };
+      const visibleOffer=async(scope,href)=>{
+        const link=scope.locator('a[href="'+href+'"]');
+        assert(await link.count()===1&&await link.isVisible(),'missing visible offer '+href);
+        const box=await link.boundingBox();
+        assert(box&&box.width>0&&box.x>=-2&&box.x+box.width<=width+3,'offer extends beyond viewport '+href);
+      };
+      const entry=await page.goto(base+market.story,{waitUntil:'domcontentloaded'});
+      assert(entry?.status()===200,'story did not load');
+      await checkPage();
+      const ending=page.locator(market.end).last();
+      if(market.storyBuy){
+        await visibleOffer(ending,market.kindle);
+        await visibleOffer(ending,market.paper);
+      }
+      const editions=ending.locator('a[href="'+market.book+'#edizioni"]');
+      await editions.click({timeout:5000});
+      assert(page.url()===base+market.book+'#edizioni','story did not open local editions');
+      await checkPage();
+      await visibleOffer(page.locator('#edizioni'),market.kindle);
+      await visibleOffer(page.locator('#edizioni'),market.paper);
+      const cover=page.locator('.local-cover');
+      assert(await cover.count()===1&&await cover.evaluate(async img=>{try{img.loading='eager';await img.decode();return img.naturalWidth>0;}catch{return false;}}),'missing edition cover');
+      if(width<=680)await visibleOffer(page.locator('.mobile-buy'),market.kindle);
+      console.log(JSON.stringify({market:market.lang,width,status:'PASS',check:'story-to-editions'}));
+    }catch(error){
+      failures++;
+      console.error(JSON.stringify({market:market.lang,width,status:'FAIL',check:'story-to-editions',issue:error.message}));
+    }finally{await page.close();}
+  }
+}
 await browser.close();
 if(failures){console.error('Responsive gallery audit failed, issues: '+failures);process.exit(1);}
-console.log('PASS: all 18 EN/DE/FR viewport/image/layout checks with page-specific gallery and real artwork.');
+console.log('PASS: 18 EN/DE/FR layout checks and 12 IT/ES reader-journey checks.');
 })().catch(e=>{console.error(e);process.exit(1)});
 

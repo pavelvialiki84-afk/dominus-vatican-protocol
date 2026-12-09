@@ -1,4 +1,4 @@
-name: DOMINUS Visual QA – 3 languages 6 viewports
+name: DOMINUS Visual QA – 5 languages 6 viewports
 on:
   workflow_dispatch:
   push:
@@ -12,6 +12,12 @@ on:
       - 'author.html'
       - 'dominus-band1-de.html'
       - 'dominus-volume1-fr.html'
+      - 'dominus-volume1-it.html'
+      - 'dominus-volumen1-es.html'
+      - 'the-lost-protocol-it.html'
+      - 'the-lost-protocol-es.html'
+      - 'assets/cover-it-scisma.jpg'
+      - 'assets/cover-es-cisma.jpg'
       - 'test/visual-qa.cjs'
       - 'test/validate_sitemap.py'
       - 'sitemap.xml'
