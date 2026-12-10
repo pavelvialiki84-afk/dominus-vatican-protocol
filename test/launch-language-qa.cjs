@@ -18,7 +18,26 @@ module.exports = async function checkLaunchRoutes(b, base) {
       assert.equal(await page.getByRole('heading',{level:1}).textContent(), title);
       assert.ok((await page.locator('.preview-status').textContent()).startsWith(status));
       assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://dominusbooks.com/'+filename);
-      assert.equal(await page.locator('a[href*="amazon"], a[download]').count(),0);
+      const clubCard = 'assets/schizma-karta-klubu-ksiazki-pl.pdf';
+      const allowedDownloads = lang === 'pl' ? [clubCard] : [];
+      const downloads = await page.locator('a[download]').evaluateAll(links => links.map(link => link.getAttribute('href')));
+      assert.deepEqual(downloads, allowedDownloads, filename+' downloadable resources');
+      const linkedFiles = await page.locator('a[href]').evaluateAll(links => links.map(link => link.getAttribute('href')));
+      const manuscripts = linkedFiles.filter(href => !allowedDownloads.includes(href) && /\.(?:pdf|epub|mobi|azw3?|docx?|zip)(?:[?#]|$)/i.test(href));
+      assert.deepEqual(manuscripts, [], filename+' links to gated book files');
+      const retailers = linkedFiles.filter(href => {
+        const url = new URL(href, origin);
+        return /(?:^|\.)(?:amazon\.[a-z.]+|amzn\.to|kobo\.com|empik\.com|bol\.com)$/.test(url.hostname)
+          || (url.hostname === 'play.google.com' && url.pathname.startsWith('/store/books'))
+          || url.hostname === 'books.apple.com';
+      });
+      assert.deepEqual(retailers, [], filename+' premature retailer links');
+      if (allowedDownloads.length) {
+        const pdf = await page.request.get(new URL(clubCard, page.url()).href);
+        assert.equal(pdf.status(), 200);
+        assert.ok(/^application\/pdf(?:;|$)/i.test(pdf.headers()['content-type'] || ''));
+        assert.equal((await pdf.body()).subarray(0, 5).toString('ascii'), '%PDF-');
+      }
       assert.ok(await page.locator('img').evaluate(async img=>{await img.decode(); return img.naturalWidth>0}));
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'horizontal overflow '+width);
       assert.equal(await page.locator('a[aria-current=page]').getAttribute('lang'),lang);
