@@ -1,0 +1,37 @@
+const assert = require('node:assert/strict');
+module.exports = async function checkLaunchRoutes(b, base) {
+ const origin=new URL(base).origin;
+ const languages=[['pl','dominus-tom1-pl.html','Schizma','Data premiery polskiego wydania'],['pt-BR','dominus-volume1-pt-br.html','Cisma','A data de lançamento da edição brasileira']];
+ let n=0;
+ for(const width of [320,375,430,768,1024,1440]) {
+  const page=await b.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+  for(const [lang,filename,title,status] of languages) {
+    for(const entry of ['/#coming-soon','/editions.html#forthcoming']) {
+      assert.equal((await page.goto(origin+entry)).status(),200);
+      const entrySection=page.locator(entry.slice(entry.indexOf('#')));
+      await entrySection.locator('a[href="'+filename+'"]').click();
+      await page.waitForURL(origin+'/'+filename);
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      assert.equal(await page.getByRole('heading',{level:1}).textContent(), title);
+      assert.ok((await page.locator('.preview-status').textContent()).startsWith(status));
+      assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://dominusbooks.com/'+filename);
+      assert.equal(await page.locator('a[href*="amazon"], a[download]').count(),0);
+      assert.ok(await page.locator('img').evaluate(async img=>{await img.decode(); return img.naturalWidth>0}));
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'horizontal overflow '+width);
+      assert.equal(await page.locator('a[aria-current=page]').getAttribute('lang'),lang);
+      await page.locator('.preview-actions a[href^="editions.html"]').click();
+      await page.waitForURL(origin+'/editions.html#language-editions');
+      assert.ok(await page.locator('#language-editions').count());
+      n++;
+    }
+    await page.goto(origin+'/'+filename);
+    await page.keyboard.press('Tab');
+    assert.equal(await page.locator(':focus').getAttribute('href'),'#preview-main');
+    const other=languages.find(l=>l[0]!==lang);
+    await page.getByRole('navigation').locator('a[lang="'+other[0]+'"]').click();
+    await page.waitForURL(origin+'/'+other[1]);
+  }
+  await page.close();
+ }
+ console.log(n+' route passes across 6 viewports, plus 12 keyboard/switch checks.');
+};

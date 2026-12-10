@@ -61,5 +61,17 @@ for filename in ("who-owns-the-truth.html", "analytics-privacy.html", "read.html
     canonicals = [link.get("href") for link in parser.links if link.get("rel") == "canonical"]
     assert canonicals == [url], f"{filename}: canonical mismatch"
 
+# Prelaunch pages are local-language announcements, not language equivalents of the home page.
+for locale, filename in (("pl", "dominus-tom1-pl.html"), ("pt-BR", "dominus-volume1-pt-br.html")):
+    url = ROOT + filename
+    assert url in found, f"Missing prelaunch sitemap entry: {url}"
+    html = Path(filename).read_text(encoding="utf-8")
+    assert f'<html lang="{locale}">' in html, f"Incorrect page language: {filename}"
+    parser = HeadLinks()
+    parser.feed(html)
+    assert [a.get("href") for a in parser.links if a.get("rel") == "canonical"] == [url]
+    for entry in ("index.html", "editions.html"):
+        assert f'href="{filename}"' in Path(entry).read_text(encoding="utf-8"), f"{entry} does not link to {filename}"
+
 print("PASS: multilingual canonicals, hreflang, editorial and compliance sitemap entries.")
 

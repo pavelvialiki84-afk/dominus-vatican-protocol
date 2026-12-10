@@ -125,6 +125,8 @@ for(const market of [
     }finally{await page.close();}
   }
 }
+try { await require('./launch-language-qa.cjs')(browser, base); }
+catch(error) { console.error('Prelaunch route check failed:',error); failures++; }
 await browser.close();
 if(failures){console.error('Responsive gallery audit failed, issues: '+failures);process.exit(1);}
 console.log('PASS: 18 EN/DE/FR layout checks and 12 IT/ES reader-journey checks.');

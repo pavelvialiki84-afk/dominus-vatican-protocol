@@ -1,0 +1,25 @@
+body { margin: 0; background: #101114; color: #e0d4ba; }
+.preview-header { border-bottom: 1px solid #554b37; }
+.preview-header .shell, .preview-header nav { display: flex; justify-content: space-between; align-items: center; gap: .75rem; min-height: 3.75rem; }
+.preview-header a, .preview-brand { color: #e0d4ba; text-decoration: none; }
+.preview-header nav a { min-height: 44px; display: inline-flex; align-items: center; padding-inline: .5rem; }
+.preview-header [aria-current=page] { color: #efcf83; text-decoration: underline; text-underline-offset: .3em; }
+.preview-brand { letter-spacing: .14em; }
+.preview-main { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: clamp(2rem, 5vw, 6rem); padding-block: clamp(2.5rem, 8vw, 7rem); }
+.preview-copy p { margin-block: .7rem; }
+.preview-copy h1 { font-size: clamp(3rem, 8vw, 6.5rem); line-height: 1; letter-spacing: -.035em; margin: .25em 0 .1em; }
+.preview-series { font-size: .9rem; }
+.preview-author { color: #e7c783; }
+.preview-pitch { max-width: 46ch; font-size: clamp(1.05rem, 2vw, 1.24rem); line-height: 1.58; }
+.preview-copy .preview-status { color: #efdfbf; border-inline-start: 2px solid #b99a58; padding: .6rem .8rem; margin-block: 1.35rem; max-width: 46ch; }
+.preview-actions { display: flex; gap: .65rem; flex-wrap: wrap; }
+.preview-actions .btn { display: inline-flex; align-items: center; min-height: 44px; white-space: normal; text-align: left; }
+.preview-copy .preview-note, .preview-main figcaption, .preview-footer { color: #c1b399; font-size: .86rem; }
+.preview-main figure { margin: 0; min-width: 0; }
+.preview-main figure img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border: 1px solid #61553c; border-radius: 4px; }
+.preview-main figcaption { margin-top: .5rem; }
+.preview-footer { padding-block: 1rem; border-top: 1px solid #554b37; }
+.skip-preview { position: absolute; transform: translateY(-160%); padding: .6rem 1rem; background: #efcf83; color: #141414; }
+.skip-preview:focus { transform: none; z-index: 20; }
+a:focus-visible { outline: 2px solid #efcf83; outline-offset: 3px; }
+@media (max-width: 740px) { .preview-main { grid-template-columns: minmax(0, 1fr); } .preview-main figure img { aspect-ratio: 4 / 3; } }
