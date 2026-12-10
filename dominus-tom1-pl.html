@@ -15,6 +15,46 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="assets/dominus-premium.css">
   <link rel="stylesheet" href="assets/dominus-language-preview.css">
+  <style>
+    .preview-main { row-gap: clamp(2.5rem, 6vw, 5rem); }
+    .preview-teaser {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 17rem);
+      align-items: start;
+      gap: clamp(1.75rem, 5vw, 4.5rem);
+      padding: clamp(1.05rem, 4vw, 3rem);
+      border: 1px solid #61553c;
+      border-radius: .4rem;
+      background: #17181d;
+      scroll-margin-block-start: 1rem;
+    }
+    .preview-teaser h2 {
+      color: #efdfbf;
+      font-size: clamp(1.65rem, 4.3vw, 2.85rem);
+      line-height: 1.12;
+      margin: .25em 0 .55em;
+      text-wrap: balance;
+    }
+    .preview-teaser-kicker, .preview-teaser-meta { color: #d7bc80; font-size: .82rem; }
+    .preview-teaser-kicker { letter-spacing: .12em; text-transform: uppercase; }
+    .preview-teaser-article { max-width: 62ch; }
+    .preview-teaser-article p { margin-block: .8rem; line-height: 1.65; }
+    .preview-teaser-article .preview-teaser-byline { color: #c1b399; font-size: .86rem; }
+    .preview-teaser-player { min-width: 0; width: min(100%, 17rem); justify-self: center; }
+    .preview-teaser-player video {
+      display: block; width: 100%; height: auto; aspect-ratio: 9 / 16;
+      border-radius: .25rem; background: #101114; border: 1px solid #61553c;
+    }
+    .preview-teaser-player video:focus-visible { outline: 2px solid #efcf83; outline-offset: 3px; }
+    .preview-teaser-player figcaption { line-height: 1.45; }
+    .preview-teaser-credits a { color: #efcf83; }
+    @media (max-width: 740px) {
+      .preview-teaser { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+      .preview-teaser-article { grid-row: 2; }
+      .preview-teaser-player { grid-row: 1; }
+    }
+  </style>
 </head>
 <body>
   <a class="skip-preview" href="#preview-main">Przejdź do treści</a>
@@ -34,7 +74,8 @@
       <p class="preview-pitch">W zamkniętym archiwum Watykanu pojawia się dokument z przyszłą datą. Archiwista, który go znalazł, ginie. Ślad prowadzi do sztucznej inteligencji zdolnej odtworzyć głos człowieka. Ale czy wolno jej przemawiać w jego imieniu?</p>
       <p class="preview-status">Data premiery polskiego wydania nie została jeszcze ogłoszona. To zapowiedź, nie strona sprzedaży.</p>
       <div class="preview-actions">
-        <a class="btn gold" href="editions.html#language-editions">Zobacz pozostałe wydania</a>
+        <a class="btn gold" href="#zwiastun">Obejrzyj zwiastun</a>
+        <a class="btn" href="editions.html#language-editions">Zobacz pozostałe wydania</a>
         <a class="btn" href="https://substack.com/@pavelvelichii">Śledź aktualności autora</a>
       </div>
       <p class="preview-note">Aktualności autora prowadzone są na Substacku.</p>
@@ -43,6 +84,28 @@
       <img src="assets/illustrations/scene-corridor-realistic.webp" alt="Fikcyjne wnętrze z wizualnego prologu powieści, nie fotografia Watykanu." fetchpriority="high">
       <figcaption>Fikcyjne wnętrze z wizualnego prologu powieści, nie fotografia Watykanu.</figcaption>
     </figure>
+
+    <section class="preview-teaser" id="zwiastun" aria-labelledby="preview-teaser-title">
+      <article class="preview-teaser-article">
+        <p class="preview-teaser-kicker">Z notatnika autora</p>
+        <h2 id="preview-teaser-title">Czy maszyna może zeznawać?</h2>
+        <p class="preview-teaser-byline">Pavel Velichii</p>
+        <p>W archiwum łatwo przywiązać się do dat. Czasem od jednej z nich zależy, czy dokument zmieni bieg śledztwa, czy wróci do teczki. Pisząc „Schizmę”, odwróciłem tę sytuację: co zrobić z dokumentem, którego data jeszcze nie nadeszła?</p>
+        <p>Sztuczna inteligencja potrafi odtworzyć głos świadka, ale nawet wierne brzmienie nie rozstrzyga, czy człowiek naprawdę powiedział te słowa. To właśnie ta różnica interesowała mnie najbardziej podczas pisania powieści.</p>
+        <p>Gdyby odtworzony głos był jedynym śladem, potraktowalibyście go jako dowód czy wskazówkę?</p>
+      </article>
+      <figure class="preview-teaser-player">
+        <video controls playsinline preload="none" width="540" height="960" poster="assets/schizma-pl-data-z-przyszlosci.webp" aria-label="Data z przyszłości — zwiastun Schizmy" aria-describedby="preview-teaser-caption">
+          <source src="assets/schizma-pl-data-z-przyszlosci.mp4" type="video/mp4">
+          Twoja przeglądarka nie odtwarza filmu. <a href="assets/schizma-pl-data-z-przyszlosci.mp4">Otwórz zwiastun w formacie MP4</a>.
+        </video>
+        <figcaption id="preview-teaser-caption">
+          <span class="preview-teaser-meta">Data z przyszłości · 17 s</span><br>
+          Polskie napisy na ekranie, bez dialogów. Sceny ilustracyjne.
+          <span class="preview-teaser-credits">Ujęcia archiwalnej księgi i świecy: <a href="https://www.pexels.com/video/a-person-flipping-pages-of-an-old-book-11530045/">Pexels (księga)</a>, <a href="https://www.pexels.com/video/close-up-of-candle-blowing-out-4055408/">Pexels (świeca)</a>.</span>
+        </figcaption>
+      </figure>
+    </section>
   </main>
   <footer class="shell preview-footer"><p>Powieść jest fikcją i nie jest związana z Watykanem.</p></footer>
 </body>
