@@ -7,7 +7,10 @@ module.exports = async function checkLaunchRoutes(b, base) {
   const page=await b.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
   for(const [lang,filename,title,status] of languages) {
     for(const entry of ['/#coming-soon','/editions.html#forthcoming']) {
-      assert.equal((await page.goto(origin+entry)).status(),200);
+      const response=await page.goto(origin+entry);
+      // A same-document fragment navigation legitimately has no HTTP response.
+      if(response) assert.equal(response.status(),200);
+      assert.equal(page.url(),origin+entry);
       const entrySection=page.locator(entry.slice(entry.indexOf('#')));
       await entrySection.locator('a[href="'+filename+'"]').click();
       await page.waitForURL(origin+'/'+filename);
