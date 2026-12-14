@@ -1,12 +1,15 @@
 const assert = require('node:assert/strict');
 module.exports = async function checkLaunchRoutes(b, base) {
  const origin=new URL(base).origin;
- const languages=[['pl','dominus-tom1-pl.html','Schizma','Data premiery polskiego wydania'],['pt-BR','dominus-volume1-pt-br.html','Cisma','A data de lançamento da edição brasileira']];
+ const languages=[
+  ['pl','dominus-tom1-pl.html','Schizma','Polskie wydanie ukazało się w Google Play Books.','edition-pl','https://play.google.com/store/books/details?id=klg8EgAAQBAJ&gl=PL&hl=pl'],
+  ['pt-BR','dominus-volume1-pt-br.html','Cisma','Disponível no Google Play Books no Brasil.','edition-pt-br','https://play.google.com/store/books/details?id=A34-EgAAQBAJ&gl=BR&hl=pt-BR'],
+ ];
  let n=0;
  for(const width of [320,375,430,768,1024,1440]) {
   const page=await b.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
-  for(const [lang,filename,title,status] of languages) {
-    for(const entry of ['/#coming-soon','/editions.html#forthcoming']) {
+  for(const [lang,filename,title,status,editionId,retailer] of languages) {
+    for(const entry of ['/#coming-soon','/editions.html#'+editionId]) {
       const response=await page.goto(origin+entry);
       // A same-document fragment navigation legitimately has no HTTP response.
       if(response) assert.equal(response.status(),200);
@@ -31,7 +34,14 @@ module.exports = async function checkLaunchRoutes(b, base) {
           || (url.hostname === 'play.google.com' && url.pathname.startsWith('/store/books'))
           || url.hostname === 'books.apple.com';
       });
-      assert.deepEqual(retailers, [], filename+' premature retailer links');
+      assert.deepEqual([...new Set(retailers)], [retailer], filename+' retailer and market');
+      const buyLink = page.locator('.preview-actions a[href^="https://play.google.com/store/books/"]');
+      assert.equal(await buyLink.getAttribute('href'), retailer);
+      if (lang === 'pt-BR') {
+        await page.locator('.preview-actions a[href="#capitulo-1"]').click();
+        await page.waitForURL(origin+'/'+filename+'#capitulo-1');
+        assert.ok(await page.locator('#capitulo-1').isVisible(), 'Brazilian chapter sample');
+      }
       if (allowedDownloads.length) {
         const pdf = await page.request.get(new URL(clubCard, page.url()).href);
         assert.equal(pdf.status(), 200);
