@@ -6,6 +6,16 @@ module.exports = async function checkLaunchRoutes(b, base) {
   ['pt-BR','dominus-volume1-pt-br.html','Cisma','Disponível no Google Play Books no Brasil.','edition-pt-br','https://play.google.com/store/books/details?id=A34-EgAAQBAJ&gl=BR&hl=pt-BR'],
  ];
  let n=0;
+ const catalog=await b.newPage();
+ await catalog.goto(origin+'/editions.html#free-reading');
+ const readerLinks=["/#sample","dominus-band1-de.html#sample","dominus-volume1-fr.html#sample","https://www.amazon.it/dp/B0HRS5T51P#ebooksReadSample","https://www.amazon.es/dp/B0HRSHCBF1#ebooksReadSample","https://author.today/work/656684","dominus-deel1-nl.html#sample","dominus-tom1-pl.html#rozdzial-1","dominus-volume1-pt-br.html#capitulo-1"];
+ assert.deepEqual(await catalog.locator('#free-reading a').evaluateAll(a=>a.map(x=>x.getAttribute('href'))),readerLinks);
+ for (const [file, link] of [['dominus-volume1-it.html',readerLinks[3]],['dominus-volumen1-es.html',readerLinks[4]]]) {
+  const page=await catalog.goto(origin+'/'+file);
+  assert.equal(page.status(),200);
+  assert.equal(await catalog.locator('a[href="'+link+'"]').count(),1);
+ }
+ await catalog.close();
  for(const width of [320,375,430,768,1024,1440]) {
   const page=await b.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
   for(const [lang,filename,title,status,editionId,retailer] of languages) {
@@ -37,11 +47,10 @@ module.exports = async function checkLaunchRoutes(b, base) {
       assert.deepEqual([...new Set(retailers)], [retailer], filename+' retailer and market');
       const buyLink = page.locator('.preview-actions a[href^="https://play.google.com/store/books/"]');
       assert.equal(await buyLink.getAttribute('href'), retailer);
-      if (lang === 'pt-BR') {
-        await page.locator('.preview-actions a[href="#capitulo-1"]').click();
-        await page.waitForURL(origin+'/'+filename+'#capitulo-1');
-        assert.ok(await page.locator('#capitulo-1').isVisible(), 'Brazilian chapter sample');
-      }
+      const sampleId = lang === 'pl' ? 'rozdzial-1' : 'capitulo-1';
+      await page.locator('.preview-actions a[href="#'+sampleId+'"]').click();
+      await page.waitForURL(origin+'/'+filename+'#'+sampleId);
+      assert.ok(await page.locator('#'+sampleId).isVisible(), filename+' chapter sample');
       if (allowedDownloads.length) {
         const pdf = await page.request.get(new URL(clubCard, page.url()).href);
         assert.equal(pdf.status(), 200);
