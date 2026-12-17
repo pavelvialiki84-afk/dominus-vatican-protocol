@@ -36,10 +36,41 @@ section.content{padding:65px 22px;border-bottom:1px solid #3c352c}h2{font-size:c
 .research-guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .research-guide article{padding:20px;border:1px solid #67573d;background:#181d25}
 @media(max-width:750px){.research-guide{grid-template-columns:1fr}.case-stage{padding:18px}.timeline li{padding-left:23px}}
+
+/* Short, spoiler-free case: native disclosure, no additional script or data collection. */
+.quick-case{max-width:820px}.quick-case .record-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+.quick-case .record-pair>div{background:#0d141e;border:1px solid #77613b;padding:16px;min-width:0}
+.quick-case dt{font:700 12px/1.5 Arial,sans-serif;color:var(--gold);letter-spacing:.08em;text-transform:uppercase}
+.quick-case dd{margin:6px 0 0;font:700 clamp(20px,4vw,32px)/1.2 Arial,sans-serif;font-variant-numeric:tabular-nums}
+.quick-case details{background:#101720;border:1px solid #77613b;margin:10px 0;border-radius:4px}
+.quick-case summary{padding:14px 16px;cursor:pointer;font-weight:700;color:#ead8b8}
+.quick-case summary:hover{background:#1c2430}.quick-case summary:focus-visible{outline:3px solid #f4cb7c;outline-offset:3px}
+.quick-case details[open] summary{border-bottom:1px solid #77613b}
+.quick-case details p{margin:0;padding:14px 16px;color:var(--ink)}
+.quick-case .case-outcome{border-color:var(--gold)}
+@media(max-width:420px){.quick-case .record-pair{grid-template-columns:1fr}}
 </style></head><body>
 <header><nav aria-label="Main navigation"><a href="/">DOMINUS</a><a href="/editions.html">Editions</a><a href="/dossier.html">Research Dossier</a><a href="/#sample">Read the opening</a><a href="/author.html">Author</a></nav></header>
 <main>
-<section class="hero"><div class="shell"><div class="kicker">Case File 001 · A fictional investigation</div><h1>THE DOMINUS ARCHIVE</h1><p>A document dated in the future. A death in the archive. A machine speaking in a language of authority.</p><p>Explore the fictional evidence, meet three witnesses and try a Latin decoding challenge drawn from the questions behind the novel.</p><p class="disclaimer">This is interactive companion fiction, not a genuine Vatican record or historical discovery.</p><div class="links"><a class="btn" href="#case-file">Open the case file</a><a class="btn alt" href="#decode">Decode the protocol</a></div></div></section>
+<section class="hero"><div class="shell"><div class="kicker">Case File 001 · A fictional investigation</div><h1>THE DOMINUS ARCHIVE</h1><p>A document dated in the future. A death in the archive. A machine speaking in a language of authority.</p><p>Explore the fictional evidence, meet three witnesses and try a Latin decoding challenge drawn from the questions behind the novel.</p><p class="disclaimer">This is interactive companion fiction, not a genuine Vatican record or historical discovery.</p><div class="links"><a class="btn" href="#case-file">Open the case file</a><a class="btn alt" href="#decode">Decode the protocol</a><a class="btn alt" href="#archive-log-01">Try the timestamp mystery</a></div></div></section>
+
+<section class="content" id="archive-log-01" aria-labelledby="archive-log-title"><div class="shell">
+<div class="kicker">Archive Log 01 · Fictional case file</div>
+<h2 id="archive-log-title">The file that arrived too early</h2>
+<div class="case quick-case">
+<p>Rome, 2035. The archive has two records for the same file. Both clocks were checked.</p>
+<dl class="record-pair" aria-label="Recorded timestamps">
+<div><dt>Sender's log · sent</dt><dd>22:41 UTC</dd></div>
+<div><dt>Archive log · received</dt><dd>22:38 UTC</dd></div>
+</dl>
+<h3>What would you investigate first?</h3>
+<p class="tiny">Choose one line of inquiry to reveal its assessment. You can compare all three.</p>
+<details><summary>Check the clocks again</summary><p>Clock checks are useful, but both clocks have already been checked. That alone cannot establish whether the records describe the same event.</p></details>
+<details><summary>Conclude that the archive record was forged</summary><p>Not enough evidence. The archive appears to have recorded receipt three minutes before sending, but the apparent contradiction does not prove forgery.</p></details>
+<details class="case-outcome"><summary>Trace both records and identify the file version</summary><p>Best first step. Compare the provenance of both entries and establish whether they record the same version of the file. The three-minute discrepancy is a clue, not a verdict.</p></details>
+<p class="tiny">An original fictional promotional case, not an extract from the novel or a genuine Vatican document. This exercise works without an account and does not submit your choices.</p>
+<div class="links"><a class="btn" href="/#sample">Read the opening of Schism</a></div>
+</div></div></section>
 <section class="content" id="case-file"><div class="shell"><div class="kicker">Evidence board</div><h2>Three fragments of the impossible</h2>
 <div class="three">
 <article class="file"><img src="assets/illustrations/scene-corridor-noir.webp" alt="Original fictional Vatican Noir art depicting a dramatic restricted-wing corridor" loading="lazy" decoding="async" width="1448" height="1086"><div class="file-body"><span class="file-index">FILE 01 / THE DOOR</span><h3>A sealed threshold</h3><p>When a place is controlled, who has access—and who decides which record is allowed to exist?</p></div></article>
