@@ -72,8 +72,8 @@ for(const filename of pages){
           const animation=await frame.evaluate(e=>[getComputedStyle(e).transitionDuration,getComputedStyle(e.querySelector('img')).animationName]);
           if(animation[0]!=='0s'||animation[1]!=='none')bad.push('Story reel ignores reduced-motion preference');
         }
-        const read=reel.getByRole('link',{name:'Read the opening chapter'});
-        if(await read.getAttribute('href')!=='#sample')bad.push('Story reel link to opening excerpt missing');
+        const read=reel.getByRole('link',{name:'Read the free excerpt'});
+        if(await read.getAttribute('href')!=='schism-reader-pilot.html#sample')bad.push('Story reel link to opening excerpt missing');
       }
     }
     if(width===375||width===1440)await page.screenshot({path:'test/screenshots/'+filename.replace('.html','')+'-'+width+'.png',fullPage:true,timeout:20000});
@@ -81,6 +81,22 @@ for(const filename of pages){
     failures+=bad.length;
     await page.close();
   }
+}
+for(const width of widths){
+  const page=await browser.newPage({viewport:{width,height:900}});
+  try {
+    const assert=require('node:assert/strict');
+    await page.goto(base+'read.html');
+    assert.equal(await page.locator('article[lang]').count(),9);
+    await page.locator('article[lang="en"] a[href="schism-reader-pilot.html#sample"]').click({timeout:5000});
+    await page.waitForURL('**/schism-reader-pilot.html#sample');
+    assert.equal(await page.locator('.reader p').count(),154);
+    assert.ok((await page.locator('.reader').innerText()).includes('November 11, 2035'));
+    assert.equal(await page.locator('#stores a').count(),2);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    assert.ok(await page.locator('img.cover').evaluate(i=>i.complete && i.naturalWidth>0));
+    console.log('PASS English excerpt '+width);
+  } catch(e){failures++;console.error('Excerpt',width,e.message)} finally {await page.close()}
 }
 // Check the Italian and Spanish reader journeys in the same visual QA run.
 for(const market of [
