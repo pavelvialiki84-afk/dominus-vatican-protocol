@@ -8,12 +8,14 @@ module.exports = async function checkLaunchRoutes(b, base) {
  let n=0;
  const catalog=await b.newPage();
  await catalog.goto(origin+'/editions.html#free-reading');
- const readerLinks=["schism-reader-pilot.html#sample","dominus-band1-de.html#sample","dominus-volume1-fr.html#sample","https://www.amazon.it/dp/B0HRS5T51P#ebooksReadSample","https://www.amazon.es/dp/B0HRSHCBF1#ebooksReadSample","https://author.today/work/656684","dominus-deel1-nl.html#sample","dominus-tom1-pl.html#rozdzial-1","dominus-volume1-pt-br.html#capitulo-1"];
+ const readerLinks=["schism-reader-pilot.html#sample","dominus-band1-de.html#sample","dominus-volume1-fr.html#sample","dominus-volume1-it.html#sample","dominus-volumen1-es.html#sample","https://author.today/reader/656684/6287019","dominus-deel1-nl.html#sample","dominus-tom1-pl.html#rozdzial-1","dominus-volume1-pt-br.html#capitulo-1"];
  assert.deepEqual(await catalog.locator('#free-reading a').evaluateAll(a=>a.map(x=>x.getAttribute('href'))),readerLinks);
  for (const [file, link] of [['dominus-volume1-it.html',readerLinks[3]],['dominus-volumen1-es.html',readerLinks[4]]]) {
   const page=await catalog.goto(origin+'/'+file);
   assert.equal(page.status(),200);
-  assert.equal(await catalog.locator('a[href="'+link+'"]').count(),1);
+  assert.equal(link,file+'#sample');
+  assert.equal(await catalog.locator('a[href="#sample"]').count(),1);
+  assert.equal(await catalog.locator('#sample [data-reading]').count(),1);
  }
  await catalog.close();
  for(const width of [320,375,430,768,1024,1440]) {
