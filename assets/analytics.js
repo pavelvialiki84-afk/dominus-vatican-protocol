@@ -1,10 +1,8 @@
-/* DOMINUS analytics: Metricool page tracking and privacy-conscious outbound intent events.
-   Outbound events are emitted to dataLayer only when an analytics consumer exists.
-   No personal data, cookies or extra network requests are created here. */
 (() => {
   'use strict';
   const productionHosts = ['dominusbooks.com', 'www.dominusbooks.com'];
   if (!productionHosts.includes(location.hostname)) return;
+  if (new URLSearchParams(location.search).get('qa') === '1') return;
   if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true) return;
   if (window.dominusAnalyticsLoaded) return;
   window.dominusAnalyticsLoaded = true;
@@ -19,23 +17,50 @@
   };
   document.head.appendChild(script);
 
-  // The dataLayer event becomes measurable only after a compatible analytics
-  // integration is configured. This does not claim an Amazon purchase occurred.
-  document.addEventListener('click', (event) => {
-    const link = event.target.closest?.('a[href]');
-    if (!link) return;
-    let destination;
-    try { destination = new URL(link.href); } catch { return; }
-    if (!['www.amazon.com', 'www.amazon.de', 'www.amazon.fr', 'www.amazon.it', 'www.amazon.es'].includes(destination.hostname)) return;
-    if (destination.pathname.split('/')[1] !== 'dp' || !/^[A-Z0-9]{10}$/.test(destination.pathname.split('/')[2] || '')) return;
-    if (!Array.isArray(window.dataLayer)) return;
-    const pageLanguage = document.documentElement.lang || 'en';
-    const asin = destination.pathname.split('/')[2];
-    window.dataLayer.push({
-      event: 'dominus_amazon_click',
-      book_language: pageLanguage,
-      amazon_marketplace: destination.hostname,
-      amazon_asin: asin
-    });
+
+  // Local signals only. No new endpoint, identifiers or full URLs.
+  const language = document.documentElement.lang || 'en';
+  const emit = (event, fields = {}) => {
+    if (Array.isArray(window.dataLayer)) window.dataLayer.push({event, book_language: language, ...fields});
+  };
+  const stores = {'play.google.com':'google_books','www.kobo.com':'kobo','www.bol.com':'bol','author.today':'author_today'};
+  document.addEventListener('click', e => {
+    const link = e.target.closest?.('a[href]');
+    if (!link || e.button !== 0) return;
+    let u;
+    try { u = new URL(link.href); } catch { return; }
+    if (u.protocol !== 'https:') return;
+    const host = u.hostname;
+    const lang = link.closest('[lang]')?.lang || language;
+    if (['www.amazon.com','www.amazon.de','www.amazon.fr','www.amazon.it','www.amazon.es'].includes(host)) {
+      const asin = u.pathname.split('/')[2];
+      if (!u.pathname.startsWith('/dp/') || !/^[A-Z0-9]{10}$/.test(asin || '')) return;
+      emit(u.hash === '#ebooksReadSample' ? 'dominus_preview_click' : 'dominus_amazon_click',
+        {book_language:lang, retailer:'amazon', amazon_marketplace:host, amazon_asin:asin});
+    } else if (stores[host] && (u.pathname.startsWith('/store/books/details') ||
+          u.pathname.includes('/ebook/') || u.pathname.includes('/p/') || u.pathname.startsWith('/work/'))) {
+      emit(host === 'author.today' ? 'dominus_read_online' : 'dominus_store_click',
+        {book_language:lang, retailer:stores[host]});
+    }
   });
+  const reader = document.querySelector('[data-reading],.preview-sample .chapter-text,#sample .reader,#sample');
+  if (!reader || !('IntersectionObserver' in window)) return;
+  const first = reader.querySelector('p:not(.dateline):not(.eyebrow)') || reader;
+  const last = reader.querySelector('[data-end]') || Array.from(reader.querySelectorAll('p')).pop();
+  let started = false;
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      if (entry.target === first && !started) {
+        started = true;
+        emit('dominus_sample_visible');
+        observer.unobserve(first);
+      } else if (entry.target === last && started) {
+        emit('dominus_sample_end_visible');
+        observer.disconnect();
+      }
+    }
+  });
+  observer.observe(first);
+  if (last && last !== first) observer.observe(last);
 })();
