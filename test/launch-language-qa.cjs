@@ -60,7 +60,21 @@ module.exports = async function checkLaunchRoutes(b, base) {
         assert.equal((await pdf.body()).subarray(0, 5).toString('ascii'), '%PDF-');
       }
       assert.ok(await page.locator('img').evaluate(async img=>{await img.decode(); return img.naturalWidth>0}));
-      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'horizontal overflow '+width);
+      const geometry = await page.evaluate(() => ({
+        width: innerWidth, scroll: document.documentElement.scrollWidth,
+        nav: [...document.querySelectorAll('.preview-header nav a')].map(a => {
+          const r = a.getBoundingClientRect();
+          return {lang: a.lang, left: r.left, right: r.right, width: r.width, height: r.height};
+        })
+      }));
+      assert.ok(geometry.scroll <= geometry.width,
+        filename+' horizontal overflow at '+width+'px (document '+geometry.scroll+'px)');
+      assert.ok(geometry.nav.length >= 2, filename+' missing language navigation');
+      for (const link of geometry.nav) {
+        assert.ok(link.left >= -1 && link.right <= geometry.width + 1 &&
+          link.width >= 43.5 && link.height >= 43.5,
+          filename+' language link '+link.lang+' does not fit at '+width+'px: '+JSON.stringify(link));
+      }
       assert.equal(await page.locator('a[aria-current=page]').getAttribute('lang'),lang);
       await page.locator('.preview-actions a[href^="editions.html"]').click();
       await page.waitForURL(origin+'/editions.html#language-editions');
