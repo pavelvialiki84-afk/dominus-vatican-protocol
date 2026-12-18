@@ -38,7 +38,7 @@
       emit(u.hash === '#ebooksReadSample' ? 'dominus_preview_click' : 'dominus_amazon_click',
         {book_language:lang, retailer:'amazon', amazon_marketplace:host, amazon_asin:asin});
     } else if (stores[host] && (u.pathname.startsWith('/store/books/details') ||
-          u.pathname.includes('/ebook/') || u.pathname.includes('/p/') || u.pathname.startsWith('/work/'))) {
+          u.pathname.includes('/ebook/') || u.pathname.includes('/p/') || u.pathname.startsWith('/work/') || (host === 'author.today' && u.pathname.startsWith('/reader/')))) {
       emit(host === 'author.today' ? 'dominus_read_online' : 'dominus_store_click',
         {book_language:lang, retailer:stores[host]});
     }

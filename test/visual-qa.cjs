@@ -143,6 +143,25 @@ for(const market of [
 }
 try { await require('./launch-language-qa.cjs')(browser, base); }
 catch(error) { console.error('Prelaunch route check failed:',error); failures++; }
+for(const [file,count,store] of [
+ ['dominus-band1-de.html',156,'www.amazon.de'],['dominus-volume1-fr.html',164,'www.amazon.fr'],
+ ['dominus-volume1-it.html',158,'www.amazon.it'],['dominus-volumen1-es.html',158,'www.amazon.es'],
+ ['dominus-deel1-nl.html',155,'www.bol.com']
+]){
+ const page=await browser.newPage({reducedMotion:'reduce'});
+ try{
+  await page.route('https://**/*',route=>route.abort());
+  await page.goto(base+file+'#sample',{waitUntil:'domcontentloaded'});
+  const section=page.locator('#sample');
+  if(await section.locator('[data-reading] p').count()!==count)throw Error('excerpt length');
+  if(!await section.locator('a[href^="https://'+store+'/"]').first().isVisible())throw Error('store button');
+  for(const width of widths){
+   await page.setViewportSize({width,height:900});
+   if(!await section.evaluate(el=>el.scrollWidth<=innerWidth+3 && el.querySelector('article').scrollWidth<=el.querySelector('article').clientWidth+3))throw Error('reader overflow '+width);
+  }
+  console.log('PASS translated excerpt',file);
+ }catch(e){failures++;console.error(file,e.message)}finally{await page.close()}
+}
 await browser.close();
 if(failures){console.error('Responsive gallery audit failed, issues: '+failures);process.exit(1);}
 console.log('PASS: original layout and reader journeys plus PL/PT-BR prelaunch routes.');
