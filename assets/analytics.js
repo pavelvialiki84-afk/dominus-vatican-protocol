@@ -18,10 +18,60 @@
   document.head.appendChild(script);
 
 
-  // Local signals only. No new endpoint, identifiers or full URLs.
+
+  // Basic consent mode: no Google requests before affirmative consent.
+  const measurementId = 'G-21H8XM80CX';
+  const consentKey = 'dominus_ga4_consent_v1';
+  let consent = '';
+  try { consent = localStorage.getItem(consentKey) || ''; } catch {}
+  let gaLoaded = false;
+  const gtag = function(){ window.dataLayer.push(arguments); };
+  function enableGA(){
+    if (gaLoaded) return;
+    gaLoaded = true;
+    window['ga-disable-'+measurementId] = false;
+    window.dataLayer = window.dataLayer || [];
+    gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    gtag('js',new Date());
+    gtag('config',measurementId,{allow_google_signals:false,allow_ad_personalization_signals:false});
+    const tag=document.createElement('script');
+    tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+measurementId;
+    document.head.appendChild(tag);
+  }
+  const translations={
+    en:['Analytics settings','Allow optional Google Analytics to measure reading and store clicks?','Allow','Decline'],
+    de:['Analyse-Einstellungen','Optionale Google-Analyse für Leseproben und Händlerklicks erlauben?','Erlauben','Ablehnen'],
+    fr:['Paramètres statistiques','Autoriser Google Analytics pour les extraits et les clics vers les librairies ?','Autoriser','Refuser'],
+    it:['Impostazioni statistiche','Consentire Google Analytics per estratti e clic verso le librerie?','Consenti','Rifiuta'],
+    es:['Ajustes de analítica','¿Permitir Google Analytics para muestras y clics a librerías?','Permitir','Rechazar'],
+    nl:['Analyse-instellingen','Google Analytics toestaan voor fragmenten en winkelklikken?','Toestaan','Weigeren'],
+    pl:['Ustawienia analityki','Zezwolić na Google Analytics dla fragmentów i kliknięć do księgarni?','Zezwól','Odrzuć'],
+    pt:['Configurações de análise','Permitir Google Analytics para trechos e cliques nas lojas?','Permitir','Recusar'],
+    ru:['Настройки аналитики','Разрешить Google Analytics для статистики чтения и переходов в магазины?','Разрешить','Отклонить']
+  };
+  const labels=translations[(document.documentElement.lang||'en').split('-')[0]]||translations.en;
+  const settings=document.createElement('button');settings.type='button';settings.textContent=labels[0];
+  const panel=document.createElement('div');panel.hidden=true;
+  const description=document.createElement('p');description.textContent=labels[1];
+  const privacy=document.createElement('a');privacy.href='analytics-privacy.html#optional-ga4';privacy.textContent='Google Analytics — Privacy';
+  const allow=document.createElement('button'),deny=document.createElement('button');
+  allow.type=deny.type='button';allow.textContent=labels[2];deny.textContent=labels[3];
+  panel.append(description,privacy,document.createTextNode(' '),allow,document.createTextNode(' '),deny);
+  const footer=document.querySelector('footer')||document.body;
+  footer.append(settings,panel);
+  settings.addEventListener('click',()=>{panel.hidden=!panel.hidden;});
+  function choose(value){
+    consent=value;try{localStorage.setItem(consentKey,value);}catch{}
+    panel.hidden=true;
+    if(value==='yes'){if(gaLoaded){window['ga-disable-'+measurementId]=false;gtag('consent','update',{analytics_storage:'granted'});}else enableGA();}
+    else if(gaLoaded){window['ga-disable-'+measurementId]=true;gtag('consent','update',{analytics_storage:'denied'});for(const cookie of document.cookie.split(';')){const name=cookie.split('=')[0].trim();if(/^_ga(?:_|$)/.test(name)){for(const domain of ['', ';domain='+location.hostname,';domain=.dominusbooks.com'])document.cookie=name+'=;Max-Age=0;path=/'+domain;}}}
+  }
+  allow.addEventListener('click',()=>choose('yes'));deny.addEventListener('click',()=>choose('no'));
+  if(consent==='yes')enableGA();else if(!consent)panel.hidden=false;
+  // Send custom funnel events only after consent.
   const language = document.documentElement.lang || 'en';
   const emit = (event, fields = {}) => {
-    if (Array.isArray(window.dataLayer)) window.dataLayer.push({event, book_language: language, ...fields});
+    if (consent === 'yes' && gaLoaded) gtag('event', event, {book_language: language, ...fields});
   };
   const stores = {'play.google.com':'google_books','www.kobo.com':'kobo','www.bol.com':'bol','author.today':'author_today'};
   document.addEventListener('click', e => {
