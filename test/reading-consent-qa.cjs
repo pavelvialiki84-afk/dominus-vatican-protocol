@@ -49,10 +49,27 @@ async function setup(context,file,opening){
   for(const [file,lang,opening] of pages){
    const page=await setup(context,file,opening);
    const [settings,allow,deny]=labels[lang];
+   // An undecided visitor sees a non-blocking, equally styled choice before main.
+   const initial=await page.evaluate(()=>{
+    const panel=document.querySelector('#dominus-ga-panel'), main=document.querySelector('main');
+    const buttons=Array.from(panel.querySelectorAll('button'));
+    const styles=buttons.map(b=>{const r=b.getBoundingClientRect(),s=getComputedStyle(b);return {height:r.height,width:r.width,background:s.backgroundColor,color:s.color,border:s.borderColor}});
+    const visible=!panel.hidden, shownWidth=document.documentElement.scrollWidth, rect=panel.getBoundingClientRect();
+    const gaTag=!!document.querySelector('script[src*="googletagmanager.com/gtag/js"]');
+    panel.hidden=true;const originalWidth=document.documentElement.scrollWidth;panel.hidden=!visible;
+    return {visible,beforeMain:main&&panel.nextElementSibling===main,styles,shownWidth,originalWidth,viewport:innerWidth,overflow:shownWidth>Math.max(innerWidth+3,originalWidth+3)||rect.left<0||rect.right>innerWidth+3,gaTag};
+   });
+   assert(initial.visible&&initial.beforeMain&&!initial.overflow&&!initial.gaTag,file+' consent placement or pre-consent tag '+JSON.stringify(initial));
+   assert.equal(initial.styles.length,2);
+   assert(initial.styles.every(b=>b.height>=44&&b.width>=44),file+' consent hit area');
+   for(const key of ['background','color','border'])assert.equal(initial.styles[0][key],initial.styles[1][key],file+' visual preference');
+
    await scroll(page,'qaFirst');await scroll(page,'qaLast');
    assert.deepEqual(await reading(page),[]);
    // Denial then allow, while no reading has been measured.
    await click(page,deny);
+   assert(await page.locator('#dominus-ga-panel').isHidden());
+   assert.equal(await page.locator('script[src*="googletagmanager.com/gtag/js"]').count(),0);
    await scroll(page,'qaFirst');assert.deepEqual(await reading(page),[]);
    await click(page,settings);await click(page,allow);
    await scroll(page,'qaFirst');
@@ -65,9 +82,26 @@ async function setup(context,file,opening){
    await click(page,settings);await click(page,deny);await scroll(page,'qaFirst');
    await click(page,settings);await click(page,allow);await scroll(page,'qaLast');
    assert.equal((await reading(page)).length,2);
+   // Remember a declined choice after navigation; offer settings for later changes.
+   await click(page,settings);await click(page,deny);
+   await page.reload({waitUntil:'domcontentloaded'});
+   assert(await page.locator('#dominus-ga-panel').isHidden());
+   assert.equal(await page.locator('script[src*="googletagmanager.com/gtag/js"]').count(),0);
+   assert(await page.getByRole('button',{name:settings,exact:true}).isVisible());
    console.log('PASS',width,file,lang);
    await page.close();
   }
+  // The Russian edition links to an external reading platform; test its localized choice separately.
+  const ru=await context.newPage();
+  await ru.goto('https://dominusbooks.com/dominus-kniga1-ru.html',{waitUntil:'domcontentloaded'});
+  await ru.evaluate(()=>localStorage.removeItem('dominus_ga4_consent_v1'));
+  await ru.reload({waitUntil:'domcontentloaded'});
+  assert(await ru.getByRole('button',{name:'Разрешить',exact:true}).isVisible());
+  assert(await ru.getByRole('button',{name:'Отклонить',exact:true}).isVisible());
+  await click(ru,'Отклонить');
+  assert.equal(await ru.locator('script[src*="googletagmanager.com/gtag/js"]').count(),0);
+  assert(await ru.getByRole('button',{name:'Настройки аналитики',exact:true}).isVisible());
+  await ru.close();
   await context.close();
  }
  } finally {await browser.close()}
