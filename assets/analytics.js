@@ -50,25 +50,59 @@
     ru:['Настройки аналитики','Разрешить Google Analytics для статистики чтения и переходов в магазины?','Разрешить','Отклонить']
   };
   const labels=translations[(document.documentElement.lang||'en').split('-')[0]]||translations.en;
+  const privacyLabels={en:'Privacy details',de:'Datenschutz',fr:'Confidentialité',it:'Privacy',es:'Privacidad',nl:'Privacy',pl:'Prywatność',pt:'Privacidade',ru:'Конфиденциальность'};
+  const locale=(document.documentElement.lang||'en').split('-')[0];
   const settings=document.createElement('button');settings.type='button';settings.textContent=labels[0];
-  const panel=document.createElement('div');panel.hidden=true;
+  settings.className='dominus-ga-settings';settings.setAttribute('aria-controls','dominus-ga-panel');
+  const panel=document.createElement('section');panel.id='dominus-ga-panel';panel.hidden=true;
+  panel.setAttribute('aria-label',labels[0]);
+  const content=document.createElement('div');content.className='dominus-ga-content';
   const description=document.createElement('p');description.textContent=labels[1];
-  const privacy=document.createElement('a');privacy.href='analytics-privacy.html#optional-ga4';privacy.textContent='Google Analytics — Privacy';
+  const privacy=document.createElement('a');privacy.href='analytics-privacy.html#optional-ga4';privacy.textContent=privacyLabels[locale]||privacyLabels.en;
+  const actions=document.createElement('div');actions.className='dominus-ga-actions';
   const allow=document.createElement('button'),deny=document.createElement('button');
   allow.type=deny.type='button';allow.textContent=labels[2];deny.textContent=labels[3];
-  panel.append(description,privacy,document.createTextNode(' '),allow,document.createTextNode(' '),deny);
+  actions.append(allow,deny);content.append(description,privacy,actions);panel.append(content);
+  const css=document.createElement('style');css.textContent=`
+    #dominus-ga-panel[hidden]{display:none!important}
+    #dominus-ga-panel{box-sizing:border-box;margin:0;padding:12px 0;background:#17191d;color:#e0d4ba;border-block:1px solid #796342;font:14px/1.5 system-ui,sans-serif}
+    #dominus-ga-panel .dominus-ga-content{box-sizing:border-box;width:min(92%,1200px);margin:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    #dominus-ga-panel p{font:inherit;color:inherit;margin:0;flex:1 1 270px;min-width:0}
+    #dominus-ga-panel a{color:#e0d4ba;text-decoration:underline;text-underline-offset:3px}
+    #dominus-ga-panel .dominus-ga-actions{display:flex;flex:0 1 auto;gap:8px;max-width:100%}
+    #dominus-ga-panel button,.dominus-ga-settings{box-sizing:border-box;border:1px solid #b99a58;border-radius:4px;background:#23252a;color:#f4ead4;font:600 14px/1.4 system-ui,sans-serif;min-height:44px;padding:8px 14px;cursor:pointer}
+    #dominus-ga-panel button{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+    #dominus-ga-panel button:hover,.dominus-ga-settings:hover{background:#38332a}
+    #dominus-ga-panel button:focus-visible,#dominus-ga-panel a:focus-visible,.dominus-ga-settings:focus-visible{outline:2px solid #ffe4ab;outline-offset:3px}
+    .dominus-ga-settings{margin:8px 4%}
+    @media(max-width:600px){#dominus-ga-panel .dominus-ga-content{gap:8px}#dominus-ga-panel .dominus-ga-actions{flex:1 1 100%}}
+  `;document.head.appendChild(css);
   const footer=document.querySelector('footer')||document.body;
+  const main=document.querySelector('main');
   footer.append(settings,panel);
-  settings.addEventListener('click',()=>{panel.hidden=!panel.hidden;});
+  function showPanel(show){panel.hidden=!show;settings.setAttribute('aria-expanded',String(show));}
+  settings.addEventListener('click',()=>{
+    const initial=panel.parentNode!==footer;
+    if(initial)footer.append(panel);
+    showPanel(initial||panel.hidden);
+  });
+  showPanel(false);
+  if(!['yes','no'].includes(consent)){
+    consent='';
+    if(main)main.before(panel);
+    showPanel(true);
+  }
   function choose(value){
     consent=value;try{localStorage.setItem(consentKey,value);}catch{}
-    panel.hidden=true;
+    const openedAtFooter=panel.parentNode===footer;
+    showPanel(false);footer.append(panel);
+    if(openedAtFooter)settings.focus({preventScroll:true});
     if(value==='yes'){if(gaLoaded){window['ga-disable-'+measurementId]=false;gtag('consent','update',{analytics_storage:'granted'});}else enableGA();}
     else if(gaLoaded){window['ga-disable-'+measurementId]=true;gtag('consent','update',{analytics_storage:'denied'});for(const cookie of document.cookie.split(';')){const name=cookie.split('=')[0].trim();if(/^_ga(?:_|$)/.test(name)){for(const domain of ['', ';domain='+location.hostname,';domain=.dominusbooks.com'])document.cookie=name+'=;Max-Age=0;path=/'+domain;}}}
     syncReadingObserver();
   }
   allow.addEventListener('click',()=>choose('yes'));deny.addEventListener('click',()=>choose('no'));
-  if(consent==='yes')enableGA();else if(!consent)panel.hidden=false;
+  if(consent==='yes')enableGA();
   // Send custom funnel events only after consent.
   const language = document.documentElement.lang || 'en';
   const emit = (event, fields = {}) => {
