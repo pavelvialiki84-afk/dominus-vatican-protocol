@@ -54,9 +54,12 @@ async function setup(context,file,opening){
     const panel=document.querySelector('#dominus-ga-panel'), main=document.querySelector('main');
     const buttons=Array.from(panel.querySelectorAll('button'));
     const styles=buttons.map(b=>{const r=b.getBoundingClientRect(),s=getComputedStyle(b);return {height:r.height,width:r.width,background:s.backgroundColor,color:s.color,border:s.borderColor}});
-    return {visible:!panel.hidden,beforeMain:main&&panel.nextElementSibling===main,styles,overflow:document.documentElement.scrollWidth>innerWidth+3,gaTag:!!document.querySelector('script[src*="googletagmanager.com/gtag/js"]')};
+    const visible=!panel.hidden, shownWidth=document.documentElement.scrollWidth, rect=panel.getBoundingClientRect();
+    const gaTag=!!document.querySelector('script[src*="googletagmanager.com/gtag/js"]');
+    panel.hidden=true;const originalWidth=document.documentElement.scrollWidth;panel.hidden=!visible;
+    return {visible,beforeMain:main&&panel.nextElementSibling===main,styles,shownWidth,originalWidth,viewport:innerWidth,overflow:shownWidth>Math.max(innerWidth+3,originalWidth+3)||rect.left<0||rect.right>innerWidth+3,gaTag};
    });
-   assert(initial.visible&&initial.beforeMain&&!initial.overflow&&!initial.gaTag,file+' consent placement or pre-consent tag');
+   assert(initial.visible&&initial.beforeMain&&!initial.overflow&&!initial.gaTag,file+' consent placement or pre-consent tag '+JSON.stringify(initial));
    assert.equal(initial.styles.length,2);
    assert(initial.styles.every(b=>b.height>=44&&b.width>=44),file+' consent hit area');
    for(const key of ['background','color','border'])assert.equal(initial.styles[0][key],initial.styles[1][key],file+' visual preference');
