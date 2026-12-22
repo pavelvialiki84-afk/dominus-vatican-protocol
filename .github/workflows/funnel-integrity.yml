@@ -8,6 +8,8 @@ on:
       - 'CNAME'
       - 'scripts/check_funnels.py'
       - 'test/reading-consent-qa.cjs'
+      - 'test/validate_social_discovery.py'
+      - 'sitemap.xml'
       - '.github/workflows/funnel-integrity.yml'
   pull_request:
     paths:
@@ -16,6 +18,8 @@ on:
       - 'CNAME'
       - 'scripts/check_funnels.py'
       - 'test/reading-consent-qa.cjs'
+      - 'test/validate_social_discovery.py'
+      - 'sitemap.xml'
       - '.github/workflows/funnel-integrity.yml'
   workflow_dispatch:
 permissions:
@@ -29,7 +33,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Check localized funnel contract
-        run: python scripts/check_funnels.py
+        run: |
+          python scripts/check_funnels.py
+          python test/validate_social_discovery.py
   browser-reading-consent-check:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
