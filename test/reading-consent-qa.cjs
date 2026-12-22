@@ -1,0 +1,74 @@
+// Real Chromium, real repository HTML, all outside requests blocked.
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const pages=[
+ ['index.html','en','The second click'],
+ ['schism-reader-pilot.html','en','The second click'],
+ ['dominus-band1-de.html','de','Das zweite Klicken'],
+ ['dominus-volume1-fr.html','fr','Le second déclic'],
+ ['dominus-volume1-it.html','it','Il secondo scatto'],
+ ['dominus-volumen1-es.html','es','El segundo chasquido'],
+ ['dominus-deel1-nl.html','nl','De tweede klik'],
+ ['dominus-tom1-pl.html','pl','Drugie kliknięcie'],
+ ['dominus-volume1-pt-br.html','pt-BR','O segundo clique']
+];
+const labels={en:['Analytics settings','Allow','Decline'],de:['Analyse-Einstellungen','Erlauben','Ablehnen'],fr:['Paramètres statistiques','Autoriser','Refuser'],it:['Impostazioni statistiche','Consenti','Rifiuta'],es:['Ajustes de analítica','Permitir','Rechazar'],nl:['Analyse-instellingen','Toestaan','Weigeren'],pl:['Ustawienia analityki','Zezwól','Odrzuć'],'pt-BR':['Configurações de análise','Permitir','Recusar']};
+const reading=page=>page.evaluate(()=>Array.from(window.dataLayer||[]).filter(e=>e[0]==='event'&&String(e[1]).startsWith('dominus_sample_')).map(e=>[e[1],e[2].book_language]));
+const scroll=async(page,key)=>{await page.evaluate(key=>window[key].scrollIntoView({block:'center',behavior:'instant'}),key);await page.waitForTimeout(300)};
+const click=(page,label)=>page.getByRole('button',{name:label,exact:true}).click();
+async function setup(context,file,opening){
+ const page=await context.newPage();
+ await page.goto('https://dominusbooks.com/'+file,{waitUntil:'domcontentloaded'});
+ await page.evaluate(()=>localStorage.removeItem('dominus_ga4_consent_v1'));
+ await page.reload({waitUntil:'domcontentloaded'});
+ const first=await page.evaluate(()=>{
+  const reader=document.querySelector('[data-reading]')||document.querySelector('.preview-sample .chapter-text')||document.querySelector('#sample .reader');
+  const p=Array.from(reader.querySelectorAll('p:not(.dateline):not(.eyebrow):not(.fine):not(.log)'));
+  window.qaFirst=p[0];window.qaLast=reader.querySelector('[data-end]')||p.at(-1);
+  return window.qaFirst.textContent.trim();
+ });
+ assert(first.startsWith(opening),file+' wrong prose start: '+first.slice(0,100));
+ assert(await page.evaluate(()=>window.dominusAnalyticsLoaded),file+' analytics script absent');
+ return page;
+}
+(async()=>{
+ const browser=await chromium.launch({headless:true});
+ try {
+ for(const width of [390,1280]){
+  const context=await browser.newContext({viewport:{width,height:844},serviceWorkers:'block'});
+  await context.route('**/*',async route=>{
+   const url=new URL(route.request().url());
+   if(url.hostname!=='dominusbooks.com')return route.abort();
+   const target=path.resolve(root,'.'+decodeURIComponent(url.pathname));
+   if(!target.startsWith(root+path.sep)||!fs.existsSync(target)||!fs.statSync(target).isFile())return route.abort();
+   return route.fulfill({path:target});
+  });
+  for(const [file,lang,opening] of pages){
+   const page=await setup(context,file,opening);
+   const [settings,allow,deny]=labels[lang];
+   await scroll(page,'qaFirst');await scroll(page,'qaLast');
+   assert.deepEqual(await reading(page),[]);
+   // Denial then allow, while no reading has been measured.
+   await click(page,deny);
+   await scroll(page,'qaFirst');assert.deepEqual(await reading(page),[]);
+   await click(page,settings);await click(page,allow);
+   await scroll(page,'qaFirst');
+   await page.waitForFunction(()=>Array.from(window.dataLayer||[]).some(e=>e[0]==='event'&&e[1]==='dominus_sample_visible'));
+   await scroll(page,'qaLast');
+   await page.waitForFunction(()=>Array.from(window.dataLayer||[]).some(e=>e[0]==='event'&&e[1]==='dominus_sample_end_visible'));
+   await scroll(page,'qaFirst');await scroll(page,'qaLast');
+   assert.deepEqual(await reading(page),[['dominus_sample_visible',lang],['dominus_sample_end_visible',lang]]);
+   // Revoke and re-enable on the same page: no duplicate events.
+   await click(page,settings);await click(page,deny);await scroll(page,'qaFirst');
+   await click(page,settings);await click(page,allow);await scroll(page,'qaLast');
+   assert.equal((await reading(page)).length,2);
+   console.log('PASS',width,file,lang);
+   await page.close();
+  }
+  await context.close();
+ }
+ } finally {await browser.close()}
+})().catch(error=>{console.error(error);process.exit(1)});
