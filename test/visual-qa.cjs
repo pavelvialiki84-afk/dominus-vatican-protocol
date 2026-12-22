@@ -8,6 +8,15 @@ for(const filename of pages){
   for(const width of widths){
     const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1,reducedMotion:'reduce'});
     const bad=[];
+    if(filename==='index.html')await page.addInitScript(()=>{
+      const Original=window.Audio;
+      window.Audio=function(...args){
+        const audio=new Original(...args);
+        (window.__testAudioElements ||= []).push(audio);
+        audio.play=async()=>{};
+        return audio;
+      };
+    });
     const response=await page.goto(base+filename,{waitUntil:'domcontentloaded',timeout:15000});
     if(!response||response.status()!==200)bad.push('HTTP status is not 200');
     const result=await page.evaluate(async()=>{
@@ -55,6 +64,12 @@ for(const filename of pages){
     if(result.brokenImages.length)bad.push('Missing artwork: '+result.brokenImages.join(','));
     if(filename!=='index.html' && (result.bookCover.length!==1 || Math.abs(result.bookCover[0].width/result.bookCover[0].height-0.625)>.04))bad.push('Book cover is broken, cropped, or missing');
     if(filename==='index.html'){
+      const audioBefore=await page.evaluate(()=>window.__testAudioElements?.map(a=>a.getAttribute('src')));
+      if(!audioBefore?.length||audioBefore.some(Boolean))bad.push('Soundtrack source assigned before user action');
+      const audioControl=page.locator('[data-site-audio]').first();
+      await audioControl.click();
+      const audioAfter=await page.evaluate(()=>window.__testAudioElements?.map(a=>a.getAttribute('src')));
+      if(!audioAfter?.some(src=>src?.endsWith('574154.mp3'))||await audioControl.getAttribute('aria-pressed')!=='true')bad.push('Soundtrack source/pressed state missing after user action');
       const reel=page.locator('#story-scenes');
       const screen=await reel.locator('.story-reel__screen').boundingBox();
       if(!screen||screen.x<0||screen.x+screen.width>width+1||screen.height<300)bad.push('Story reel does not fit its viewport');
