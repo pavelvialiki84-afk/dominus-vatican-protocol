@@ -2,7 +2,8 @@
    Browser autoplay policy may deny audible play until visitor interacts.
    This audio module does not transmit data. Website analytics is in analytics.js. */
 (()=>{'use strict';
- const soundtrack=new Audio('assets/sonican-gregorian-choir-ceremonial-pray-574154.mp3');
+ const soundtrackSource='assets/sonican-gregorian-choir-ceremonial-pray-574154.mp3';
+ const soundtrack=new Audio();
  soundtrack.preload='none';
  soundtrack.loop=true;
  soundtrack.volume=.18;
@@ -31,6 +32,7 @@
  const startSound=async()=>{
    userPaused=false;
    try {
+     if(!soundtrack.getAttribute('src'))soundtrack.src=soundtrackSource;
      await soundtrack.play();
      showSound(true,false);
    } catch(_error) {
