@@ -85,3 +85,12 @@ for href in ("dominus-volume1-it.html#sample", "dominus-volumen1-es.html#sample"
     file, fragment = href.split("#")
     assert Page(ROOT / file).ids[fragment] == 1, href
 print("PASS: nine homepage languages and four direct excerpt routes")
+
+# Each native-language share link resolves to one stable book card.
+hub = Page(ROOT / "read.html")
+for lang in LANGS:
+    fragment = "read-" + lang.lower()
+    assert hub.ids[fragment] == 1, fragment
+    assert any(a.get("href") == "#" + fragment and a.get("lang") == lang for a in hub.links), fragment
+assert any(a.get("href") == "read.html" for a in Page(ROOT / "index.html").links)
+print("PASS: nine shareable reading-language anchors")

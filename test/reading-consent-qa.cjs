@@ -91,6 +91,25 @@ async function setup(context,file,opening){
    console.log('PASS',width,file,lang);
    await page.close();
   }
+  // International link hub: browser suggestion must not override an explicit share link.
+  const hub=await context.newPage();
+  const locale=width===390?'pl-PL':'de-DE';
+  await hub.addInitScript(value=>Object.defineProperty(navigator,'languages',{get:()=>[value,'en-US']}),locale);
+  await hub.goto('https://dominusbooks.com/read.html?utm_source=qa',{waitUntil:'domcontentloaded'});
+  assert.equal(await hub.locator('.hub-language-links a').count(),9);
+  assert.equal(await hub.locator('article.hub-card').count(),9);
+  assert.equal(await hub.locator('#hub-suggestion a').getAttribute('href'),width===390?'#read-pl':'#read-de');
+  assert.equal(new URL(hub.url()).pathname,'/read.html');
+  await hub.locator('#hub-suggestion a').click();
+  assert.equal(new URL(hub.url()).search,'?utm_source=qa');
+  assert.equal(await hub.locator('article:target').count(),1);
+  assert(await hub.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3));
+  await hub.goto('https://dominusbooks.com/read.html?utm_source=qa_explicit#read-fr',{waitUntil:'domcontentloaded'});
+  assert.equal(await hub.locator('article:target').getAttribute('lang'),'fr');
+  assert(await hub.locator('#hub-suggestion').isHidden());
+  assert.equal(await hub.locator('article:target a[href="dominus-volume1-fr.html#sample"]').count(),1);
+  await hub.close();
+  console.log('PASS',width,'international language hub');
   // The Russian edition links to an external reading platform; test its localized choice separately.
   const ru=await context.newPage();
   await ru.goto('https://dominusbooks.com/dominus-kniga1-ru.html',{waitUntil:'domcontentloaded'});
