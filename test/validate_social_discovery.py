@@ -63,3 +63,25 @@ for file in ("index (1).html", "index (2).html", "index (3).html", "index.html (
     assert page.canon == ["https://dominusbooks.com/"], file
     assert "noindex" in page.meta.get("robots", [""])[0], file
 print(f"PASS: {len(urls)} sitemap social cards, nine discussion guides, and five legacy home aliases")
+
+# Verify the homepage's main navigation and the nine-language teaser journey.
+from re import search, DOTALL
+home_html = (ROOT / "index.html").read_text(encoding="utf-8")
+nav = search(r'<nav class="lang"[^>]*>(.*?)</nav>', home_html, flags=DOTALL).group(1)
+class LangLinks(HTMLParser):
+    def __init__(self, source):
+        super().__init__()
+        self.langs = set()
+        self.feed(source)
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag in ("a", "article") and a.get("lang"):
+            self.langs.add(a["lang"])
+assert LangLinks(nav).langs == LANGS
+teaser = home_html.split('id="future-file"', 1)[1].split('</section>', 1)[0]
+assert LangLinks(teaser).langs == LANGS
+for href in ("dominus-volume1-it.html#sample", "dominus-volumen1-es.html#sample", "dominus-tom1-pl.html#rozdzial-1", "dominus-volume1-pt-br.html#capitulo-1"):
+    assert f'href="{href}"' in teaser, href
+    file, fragment = href.split("#")
+    assert Page(ROOT / file).ids[fragment] == 1, href
+print("PASS: nine homepage languages and four direct excerpt routes")

@@ -34,7 +34,8 @@
       if(!state.title.includes('Pavel Velichii'))issues.push('title missing author');
       if(!state.canonical?.endsWith('/'+file))issues.push('canonical mismatch');
       if(state.availableLang.join(',')!=='EN,DE,FR,IT,ES,RU')issues.push('language navigation missing');
-      if(state.editLinks.length!==6)issues.push('Six-language books navigation missing');
+      const expectedEditLinks=['schism-reader-pilot.html#sample','dominus-band1-de.html#sample','dominus-volume1-fr.html#sample','dominus-volume1-it.html#sample','dominus-volumen1-es.html#sample','dominus-kniga1-ru.html','dominus-deel1-nl.html#sample','dominus-tom1-pl.html#rozdzial-1','dominus-volume1-pt-br.html#capitulo-1'];
+      if(state.editLinks.length!==expectedEditLinks.length||expectedEditLinks.some(link=>!state.editLinks.includes(link)))issues.push('Nine-language books navigation missing or incorrect');
       if(!state.imageLoaded)issues.push('cover preview failed');
       if(state.main!==1||state.headings.length<3)issues.push('profile content incomplete');
       if(state.links.length)issues.push('empty navigation link');
