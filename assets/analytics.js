@@ -65,6 +65,7 @@
     panel.hidden=true;
     if(value==='yes'){if(gaLoaded){window['ga-disable-'+measurementId]=false;gtag('consent','update',{analytics_storage:'granted'});}else enableGA();}
     else if(gaLoaded){window['ga-disable-'+measurementId]=true;gtag('consent','update',{analytics_storage:'denied'});for(const cookie of document.cookie.split(';')){const name=cookie.split('=')[0].trim();if(/^_ga(?:_|$)/.test(name)){for(const domain of ['', ';domain='+location.hostname,';domain=.dominusbooks.com'])document.cookie=name+'=;Max-Age=0;path=/'+domain;}}}
+    syncReadingObserver();
   }
   allow.addEventListener('click',()=>choose('yes'));deny.addEventListener('click',()=>choose('no'));
   if(consent==='yes')enableGA();else if(!consent)panel.hidden=false;
@@ -93,24 +94,38 @@
         {book_language:lang, retailer:stores[host]});
     }
   });
-  const reader = document.querySelector('[data-reading],.preview-sample .chapter-text,#sample .reader,#sample');
-  if (!reader || !('IntersectionObserver' in window)) return;
-  const first = reader.querySelector('p:not(.dateline):not(.eyebrow)') || reader;
-  const last = reader.querySelector('[data-end]') || Array.from(reader.querySelectorAll('p')).pop();
-  let started = false;
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      if (entry.target === first && !started) {
-        started = true;
-        emit('dominus_sample_visible');
-        observer.unobserve(first);
-      } else if (entry.target === last && started) {
-        emit('dominus_sample_end_visible');
-        observer.disconnect();
+  // Prefer the actual prose container, not the surrounding sample heading.
+  const reader = document.querySelector('[data-reading]') ||
+    document.querySelector('.preview-sample .chapter-text') ||
+    document.querySelector('#sample .reader');
+  const paragraphs = reader ? Array.from(reader.querySelectorAll('p:not(.dateline):not(.eyebrow):not(.fine):not(.log)')) : [];
+  const first = paragraphs[0];
+  const last = reader && (reader.querySelector('[data-end]') || paragraphs[paragraphs.length - 1]);
+  let started = false, ended = false, observer = null;
+  function syncReadingObserver(){
+    if (observer) { observer.disconnect(); observer = null; }
+    if (consent !== 'yes' || !gaLoaded || !first || ended || !('IntersectionObserver' in window)) return;
+    const current = new IntersectionObserver(entries => {
+      if (observer !== current || consent !== 'yes' || !gaLoaded) return;
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        if (entry.target === first && !started) {
+          started = true;
+          emit('dominus_sample_visible');
+          current.unobserve(first);
+          if (last && last !== first) current.observe(last);
+        } else if (entry.target === last && started && !ended && last !== first) {
+          ended = true;
+          emit('dominus_sample_end_visible');
+          current.disconnect();
+          observer = null;
+          break;
+        }
       }
-    }
-  });
-  observer.observe(first);
-  if (last && last !== first) observer.observe(last);
+    });
+    observer = current;
+    if (!started) current.observe(first);
+    else if (last && last !== first) current.observe(last);
+  }
+  syncReadingObserver();
 })();
