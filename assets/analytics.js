@@ -65,17 +65,19 @@
   actions.append(allow,deny);content.append(description,privacy,actions);panel.append(content);
   const css=document.createElement('style');css.textContent=`
     #dominus-ga-panel[hidden]{display:none!important}
-    #dominus-ga-panel{box-sizing:border-box;margin:0;padding:12px 0;background:#17191d;color:#e0d4ba;border-block:1px solid #796342;font:14px/1.5 system-ui,sans-serif}
-    #dominus-ga-panel .dominus-ga-content{box-sizing:border-box;width:min(92%,1200px);margin:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-    #dominus-ga-panel p{font:inherit;color:inherit;margin:0;flex:1 1 270px;min-width:0}
-    #dominus-ga-panel a{color:#e0d4ba;text-decoration:underline;text-underline-offset:3px}
-    #dominus-ga-panel .dominus-ga-actions{display:flex;flex:0 1 auto;gap:8px;max-width:100%}
-    #dominus-ga-panel button,.dominus-ga-settings{box-sizing:border-box;border:1px solid #b99a58;border-radius:4px;background:#23252a;color:#f4ead4;font:600 14px/1.4 system-ui,sans-serif;min-height:44px;padding:8px 14px;cursor:pointer}
-    #dominus-ga-panel button{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+    #dominus-ga-panel{box-sizing:border-box;position:relative;z-index:1;margin:0;padding:14px 0;background:#17191d;color:#e0d4ba;border-block:1px solid #796342;font:14px/1.5 system-ui,sans-serif;max-width:100%}
+    #dominus-ga-panel .dominus-ga-content{box-sizing:border-box;width:min(92%,1200px);margin:auto;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:14px}
+    #dominus-ga-panel p{font:inherit;color:inherit;margin:0;min-width:0;overflow-wrap:anywhere}
+    #dominus-ga-panel a{font:inherit;color:#e0d4ba;text-decoration:underline;text-underline-offset:3px;white-space:normal;overflow-wrap:anywhere}
+    #dominus-ga-panel .dominus-ga-actions{display:flex;flex-wrap:wrap;gap:8px;min-width:0;max-width:100%}
+    #dominus-ga-panel button,.dominus-ga-settings{box-sizing:border-box;border:1px solid #b99a58;border-radius:4px;background:#23252a;color:#f4ead4;font:600 14px/1.4 system-ui,sans-serif;min-height:44px;padding:8px 14px;cursor:pointer;text-transform:none;letter-spacing:normal;white-space:normal}
+    #dominus-ga-panel button{flex:1 0 auto;min-width:84px;max-width:100%;height:auto;overflow-wrap:normal;word-break:normal}
     #dominus-ga-panel button:hover,.dominus-ga-settings:hover{background:#38332a}
     #dominus-ga-panel button:focus-visible,#dominus-ga-panel a:focus-visible,.dominus-ga-settings:focus-visible{outline:2px solid #ffe4ab;outline-offset:3px}
     .dominus-ga-settings{margin:8px 4%}
-    @media(max-width:600px){#dominus-ga-panel .dominus-ga-content{gap:8px}#dominus-ga-panel .dominus-ga-actions{flex:1 1 100%}}
+    body:has(> #dominus-ga-panel:not([hidden])) > header{position:relative}
+    @media(max-width:760px){#dominus-ga-panel .dominus-ga-content{grid-template-columns:minmax(0,1fr) auto;gap:10px}#dominus-ga-panel .dominus-ga-actions{grid-column:1/-1}#dominus-ga-panel button{flex:1 1 0;min-width:0}}
+    @media(max-width:390px){#dominus-ga-panel .dominus-ga-content{grid-template-columns:minmax(0,1fr)}#dominus-ga-panel button{min-width:0}}
   `;document.head.appendChild(css);
   const footer=document.querySelector('footer')||document.body;
   const main=document.querySelector('main');
