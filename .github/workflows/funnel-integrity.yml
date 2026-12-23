@@ -9,6 +9,7 @@ on:
       - 'scripts/check_funnels.py'
       - 'test/reading-consent-qa.cjs'
       - 'test/validate_social_discovery.py'
+      - 'test/premium-experience-qa.cjs'
       - 'sitemap.xml'
       - '.github/workflows/funnel-integrity.yml'
   pull_request:
@@ -19,6 +20,7 @@ on:
       - 'scripts/check_funnels.py'
       - 'test/reading-consent-qa.cjs'
       - 'test/validate_social_discovery.py'
+      - 'test/premium-experience-qa.cjs'
       - 'sitemap.xml'
       - '.github/workflows/funnel-integrity.yml'
   workflow_dispatch:
@@ -50,3 +52,6 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Check reading events on desktop and mobile
         run: node test/reading-consent-qa.cjs
+
+      - name: Check nine-language premium experience
+        run: node test/premium-experience-qa.cjs
