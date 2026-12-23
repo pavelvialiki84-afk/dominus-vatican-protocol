@@ -1,9 +1,9 @@
-# DOMINUS — International Press & Retail Materials (editorial revision · 3 December 2026)
+# DOMINUS — International Press & Retail Materials (editorial revision · 23 December 2026)
 
 **Author:** Pavel Velichii  
 **Series:** DOMINUS — The Vatican Protocol  
 **Genre:** Intellectual techno-thriller / speculative fiction  
-**Language editions:** English · Deutsch · Français · Italiano · Español · Русский  
+**Language editions:** English · Deutsch · Français · Italiano · Español · Русский · Nederlands · Polski · Português (Brasil)  
 **Rights & legal note:** Independent work of fiction; not affiliated with or endorsed by the Vatican.  
 **Publication metadata:** Direct links below reflect confirmed identifiers in the existing publishing project; verify marketplace status before any press outreach.
 
@@ -98,9 +98,42 @@ DOMINUS is planned as six novels in three duologies. Start with Book One: Schism
 
 ---
 
+## NL — Deel 1: Schisma
+
+**Korte pitch:** Een Vaticaanse archivaris vindt een bestand uit de toekomst. Wie mag namens een mens spreken als kunstmatige intelligentie diens getuigenis kan reconstrueren?
+
+**Beschrijving:** DOMINUS — Het Vaticaanprotocol is een technologische thriller waarin historische bronnen, geloof, geheugen en kunstmatige intelligentie samenkomen. Het verhaal onderzoekt de grens tussen het bewaren van een stem en het opeisen van het recht om namens iemand te spreken.
+
+**Leesfragment:** https://dominusbooks.com/dominus-deel1-nl.html#sample  
+**E-book · bol Nederland:** https://www.bol.com/nl/nl/p/dominus-1-het-vaticaanprotocol-ebook/9300000450715194/  
+**E-book · bol België:** https://www.bol.com/be/nl/p/dominus-1-het-vaticaanprotocol-ebook/9300000450715194/  
+**Officiële website:** https://dominusbooks.com/dominus-deel1-nl.html
+
+## PL — Tom 1: Schizma
+
+**Krótka zapowiedź:** Dokument nosi datę z przyszłości. Kto ma prawo mówić w imieniu człowieka, gdy sztuczna inteligencja potrafi odtworzyć jego świadectwo?
+
+**Opis:** DOMINUS to thriller technologiczny o Watykanie, pamięci, wierze i sztucznej inteligencji. Łączy napięcie z pytaniem o granicę między zachowaniem ludzkiego głosu a przejęciem prawa do wypowiadania się w czyimś imieniu.
+
+**Fragment:** https://dominusbooks.com/dominus-tom1-pl.html#rozdzial-1  
+**E-book · Google Play Books:** https://play.google.com/store/books/details?id=klg8EgAAQBAJ&gl=PL&hl=pl  
+**Oficjalna strona:** https://dominusbooks.com/dominus-tom1-pl.html
+
+## PT-BR — Volume 1: Cisma
+
+**Apresentação breve:** Um documento com uma data futura surge no Vaticano. Quem tem o direito de falar em nome de uma pessoa quando a inteligência artificial consegue reconstruir seu testemunho?
+
+**Descrição:** DOMINUS é um thriller tecnológico que aproxima arquivos históricos, fé, memória e inteligência artificial. A trama combina suspense com uma reflexão sobre os limites entre preservar a voz humana e reivindicar o direito de falar em nome de outra pessoa.
+
+**Primeiro capítulo:** https://dominusbooks.com/dominus-volume1-pt-br.html#capitulo-1  
+**E-book · Google Play Books Brasil:** https://play.google.com/store/books/details?id=A34-EgAAQBAJ&gl=BR&hl=pt-BR  
+**Site oficial:** https://dominusbooks.com/dominus-volume1-pt-br.html
+
 ## Media resources
 
 Author photographs and biography: https://dominusbooks.com/author.html
+Author portrait (JPG, 700 × 700): https://dominusbooks.com/assets/pavel-velichii-goodreads.jpg
+Source: https://www.goodreads.com/photo/author/72810132.Pavel_Velichii
 English cover: https://dominusbooks.com/assets/cover-en-600.jpg
 Russian cover: https://dominusbooks.com/assets/DOMINUS_Raskol_GooglePlay_Cover.jpg
 Catalogue: https://dominusbooks.com/editions.html
