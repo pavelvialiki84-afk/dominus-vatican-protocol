@@ -556,7 +556,7 @@ body:has(> #dominus-ga-panel:not([hidden])) > .premium-header{position:relative}
 .premium-home #about-author .author-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(200px,.65fr);gap:clamp(28px,6vw,85px);align-items:center}
 .premium-home #about-author .author-column{max-width:69ch}
 .premium-home #about-author .author-aside{margin:0!important;text-align:center;display:flex;justify-content:center}
-.premium-home #about-author .author-aside img{max-width:300px!important;aspect-ratio:3/4;object-fit:cover;box-shadow:0 18px 50px #0008}
+.premium-home #about-author .author-aside img{max-width:300px!important;aspect-ratio:1/1;object-fit:contain;box-shadow:0 18px 50px #0008}
 .premium-home .premium-sound{margin-top:14px}
 .premium-home .site-audio-control{position:static;inset:auto;box-shadow:none;border-color:#b99a5870;max-width:100%;border-radius:3px;background:#1b1e23}
 .premium-home .site-audio-control:hover,.premium-home .site-audio-control[aria-pressed=true]{background:#d6b67d;color:#101114}
