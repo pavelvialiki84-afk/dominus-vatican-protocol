@@ -1,0 +1,60 @@
+/* DOMINUS editorial refinement — homepage only */
+.premium-home .premium-hero .hero-copy{max-width:680px}
+.premium-home .premium-hero .lede{max-width:42ch;line-height:1.55;text-wrap:pretty}
+.premium-home .premium-section-heading h2{max-width:24ch;text-wrap:balance}
+.premium-home .premium-section-heading>p{max-width:52ch}
+.premium-home .hero-actions .btn{min-height:48px}
+.premium-home .premium-editorial-grid article{min-width:0}
+.premium-home .premium-editorial-grid h3{line-height:1.25;text-wrap:balance}
+.premium-home .premium-text-link{text-underline-offset:.25em}
+.premium-home a:focus-visible,.premium-home button:focus-visible,.premium-home summary:focus-visible{outline:2px solid #e0d4ba;outline-offset:4px}
+@media(min-width:900px){.premium-home .premium-hero .hero-commercial{gap:clamp(36px,6vw,90px)}}
+@media(max-width:620px){.premium-home .hero-actions{gap:10px}.premium-home .hero-actions .btn{white-space:normal;text-align:center}.premium-home .premium-section-heading h2{max-width:none}}
+@media(prefers-reduced-motion:reduce){html:has(body.premium-home){scroll-behavior:auto}}
+
+/* Restrained luxury: editorial hierarchy and material depth. */
+.premium-home .premium-hero h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:.045em;text-shadow:0 3px 30px #0009}
+.premium-home .hero-tagline{font-family:Georgia,serif;font-style:italic;letter-spacing:.025em;color:#e0d4ba}
+.premium-home .hero-book img{border:1px solid #b99a5870;box-shadow:0 24px 65px #000b,0 0 35px #b99a5810}
+.premium-home .premium-section-heading{border-bottom:1px solid #b99a5838;padding-bottom:clamp(18px,3vw,34px);margin-bottom:clamp(24px,4vw,48px)}
+.premium-home #press-feature{background:radial-gradient(ellipse at 75% 0%,#b99a5810,transparent 65%),#101114}
+.premium-home #press-feature .premium-editorial-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px)}
+.premium-home #press-feature article{background:linear-gradient(145deg,#1c1b1b,#121318);border:1px solid #b99a5850;padding:clamp(24px,4vw,44px)}
+.premium-home #press-feature article h3{font-weight:400;color:#f0e9dc}
+.premium-home #press-feature article a{color:#e0d4ba}
+@media(max-width:740px){.premium-home #press-feature .premium-editorial-grid{grid-template-columns:1fr}}
+@media(max-width:620px){.premium-home .premium-hero h1{letter-spacing:.015em;font-size:clamp(40px,11vw,68px)}}
+
+/* Cinematic background: existing credited photography and fictional concept art. */
+.premium-home .premium-hero .cinematic-backdrop{position:absolute;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+.premium-home .premium-hero .cinematic-backdrop span{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0}
+.premium-home .premium-hero .cinematic-backdrop span:nth-child(1){background-image:linear-gradient(90deg,#090b10ef,#090b1080),url('hero-vatican.webp');opacity:1}
+@media(min-width:741px) and (prefers-reduced-motion:no-preference){
+.premium-home .premium-hero .cinematic-backdrop span:nth-child(2){background-image:linear-gradient(90deg,#090b10ef,#090b1080),url('vatican-library.webp');animation:dominus-background-two 36s infinite}
+.premium-home .premium-hero .cinematic-backdrop span:nth-child(3){background-image:linear-gradient(90deg,#090b10ef,#090b1080),url('illustrations/scene-corridor-noir.webp');animation:dominus-background-three 36s infinite}
+@keyframes dominus-background-two{0%,27.77%,66.66%,100%{opacity:0}33.33%,61.11%{opacity:1}}
+@keyframes dominus-background-three{0%,61.11%,100%{opacity:0}66.66%,94.44%{opacity:1}}
+}
+.premium-home .premium-hero:has(.cinematic-backdrop):before{background-image:none}
+.premium-home .premium-hero:has(.cinematic-backdrop):after{pointer-events:none}
+
+/* Signature styling across localized editions, including preview layouts. */
+.premium-local .premium-hero h1,.premium-local-preview .preview-main .preview-copy h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:.025em;color:#f0e9dc}
+.premium-local .hero-book img,.premium-local-preview .preview-main figure img{border:1px solid #b99a5870;box-shadow:0 24px 65px #000b,0 0 35px #b99a5810}
+.premium-local .premium-hero .lede{max-width:45ch;line-height:1.55;text-wrap:pretty}
+.premium-local .hero-actions .btn,.premium-local-preview .preview-actions .btn{min-height:48px;white-space:normal;text-align:center}
+.premium-local .premium-section-heading h2{font-weight:400;text-wrap:balance}
+.premium-local .premium-section-heading{border-bottom:1px solid #b99a5838;padding-bottom:clamp(18px,3vw,34px)}
+.premium-local a:focus-visible,.premium-local button:focus-visible,.premium-local summary:focus-visible{outline:2px solid #e0d4ba;outline-offset:4px}
+@media(max-width:620px){.premium-local .premium-hero h1{letter-spacing:.01em;font-size:clamp(40px,11vw,68px)}}
+@media(prefers-reduced-motion:reduce){html:has(body.premium-local){scroll-behavior:auto}}
+
+/* Four-scene cinematic sequence: Rome, archive, mystery, AI concept art. */
+@media(min-width:741px) and (prefers-reduced-motion:no-preference){
+.premium-home .premium-hero .cinematic-backdrop span:nth-child(2){animation:dominus-library-48 48s infinite}
+.premium-home .premium-hero .cinematic-backdrop span:nth-child(3){animation:dominus-corridor-48 48s infinite}
+.premium-home .premium-hero .cinematic-backdrop span:nth-child(4){background-image:linear-gradient(90deg,#090b10ef,#090b1066),url('illustrations/scene-ai-realistic.webp');animation:dominus-ai-48 48s infinite}
+@keyframes dominus-library-48{0%,20.83%,50%,100%{opacity:0}25%,45.83%{opacity:1}}
+@keyframes dominus-corridor-48{0%,45.83%,75%,100%{opacity:0}50%,70.83%{opacity:1}}
+@keyframes dominus-ai-48{0%,70.83%,100%{opacity:0}75%,95.83%{opacity:1}}
+}

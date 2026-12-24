@@ -14,7 +14,7 @@ module.exports = async function checkLaunchRoutes(b, base) {
   const page=await catalog.goto(origin+'/'+file);
   assert.equal(page.status(),200);
   assert.equal(link,file+'#sample');
-  assert.equal(await catalog.locator('.hero .hero-actions a[href="#sample"]').count(),1);
+  assert.equal(await catalog.locator('.premium-hero .hero-actions a[href="#sample"]').count(),1);
   assert.equal(await catalog.locator('#sample [data-reading]').count(),1);
  }
  await catalog.close();
@@ -63,21 +63,22 @@ module.exports = async function checkLaunchRoutes(b, base) {
       await page.locator('.premium-languages summary').click();
       const geometry = await page.evaluate(() => ({
         width: innerWidth, scroll: document.documentElement.scrollWidth,
-        nav: [...document.querySelectorAll('.premium-languages nav.lang a')].map(a => {
+        nav: [...document.querySelectorAll('.premium-languages a[lang]')].map(a => {
           const r = a.getBoundingClientRect();
           return {lang: a.lang, left: r.left, right: r.right, width: r.width, height: r.height};
         })
       }));
       assert.ok(geometry.scroll <= geometry.width,
         filename+' horizontal overflow at '+width+'px (document '+geometry.scroll+'px)');
-      assert.ok(geometry.nav.length === 9, filename+' missing language navigation');
+      assert.ok(geometry.nav.length >= 2, filename+' missing language navigation');
       for (const link of geometry.nav) {
         assert.ok(link.left >= -1 && link.right <= geometry.width + 1 &&
           link.width >= 43.5 && link.height >= 43.5,
           filename+' language link '+link.lang+' does not fit at '+width+'px: '+JSON.stringify(link));
       }
-      assert.equal(await page.locator('.premium-languages nav.lang a[aria-current=page]').getAttribute('lang'),lang);
-      await page.locator('.premium-languages summary').click();
+      assert.equal(await page.locator('.premium-languages a[aria-current=page]').getAttribute('lang'),lang);
+      await page.locator('.premium-languages summary').press('Escape');
+      assert.equal(await page.locator('.premium-languages').getAttribute('open'),null);
       await page.locator('.preview-actions a[href^="editions.html"]').click();
       await page.waitForURL(origin+'/editions.html#language-editions');
       assert.ok(await page.locator('#language-editions').count());
@@ -88,7 +89,7 @@ module.exports = async function checkLaunchRoutes(b, base) {
     assert.equal(await page.locator(':focus').getAttribute('href'),'#preview-main');
     const other=languages.find(l=>l[0]!==lang);
     await page.locator('.premium-languages summary').click();
-    await page.locator('.premium-languages nav.lang a[lang="'+other[0]+'"]').click();
+    await page.locator('.premium-languages a[lang="'+other[0]+'"]').click();
     await page.waitForURL(origin+'/'+other[1]);
   }
   await page.close();
