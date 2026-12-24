@@ -1,0 +1,13 @@
+/* DOMINUS editorial refinement — homepage only */
+.premium-home .premium-hero .hero-copy{max-width:680px}
+.premium-home .premium-hero .lede{max-width:42ch;line-height:1.55;text-wrap:pretty}
+.premium-home .premium-section-heading h2{max-width:24ch;text-wrap:balance}
+.premium-home .premium-section-heading>p{max-width:52ch}
+.premium-home .hero-actions .btn{min-height:48px}
+.premium-home .premium-editorial-grid article{min-width:0}
+.premium-home .premium-editorial-grid h3{line-height:1.25;text-wrap:balance}
+.premium-home .premium-text-link{text-underline-offset:.25em}
+.premium-home a:focus-visible,.premium-home button:focus-visible,.premium-home summary:focus-visible{outline:2px solid #e0d4ba;outline-offset:4px}
+@media(min-width:900px){.premium-home .premium-hero .hero-commercial{gap:clamp(36px,6vw,90px)}}
+@media(max-width:620px){.premium-home .hero-actions{gap:10px}.premium-home .hero-actions .btn{white-space:normal;text-align:center}.premium-home .premium-section-heading h2{max-width:none}}
+@media(prefers-reduced-motion:reduce){html:has(body.premium-home){scroll-behavior:auto}}
