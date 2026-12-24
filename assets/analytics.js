@@ -103,7 +103,7 @@
   const emit = (event, fields = {}) => {
     if (consent === 'yes' && gaLoaded) gtag('event', event, {book_language: language, ...fields});
   };
-  const stores = {'play.google.com':'google_books','www.kobo.com':'kobo','www.bol.com':'bol','author.today':'author_today'};
+  const stores = {'bol.com':'bol','kobo.com':'kobo','play.google.com':'google_books','www.kobo.com':'kobo','www.bol.com':'bol','author.today':'author_today'};
   document.addEventListener('click', e => {
     const link = e.target.closest?.('a[href]');
     if (!link || e.button !== 0) return;
@@ -112,7 +112,7 @@
     if (u.protocol !== 'https:') return;
     const host = u.hostname;
     const lang = link.closest('[lang]')?.lang || language;
-    if (['www.amazon.com','www.amazon.de','www.amazon.fr','www.amazon.it','www.amazon.es'].includes(host)) {
+    if (/^(?:www\.)?amazon\.(?:com|de|fr|it|es|nl|pl|co\.uk|ca|com\.br|com\.au|co\.jp|in|com\.mx)$/.test(host)) {
       const asin = u.pathname.split('/')[2];
       if (!u.pathname.startsWith('/dp/') || !/^[A-Z0-9]{10}$/.test(asin || '')) return;
       emit(u.hash === '#ebooksReadSample' ? 'dominus_preview_click' : 'dominus_amazon_click',
