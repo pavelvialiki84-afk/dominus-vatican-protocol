@@ -7,15 +7,8 @@
   if (window.dominusAnalyticsLoaded) return;
   window.dominusAnalyticsLoaded = true;
 
-  const script = document.createElement('script');
-  script.src = 'https://tracker.metricool.com/resources/be.js';
-  script.async = true;
-  script.onload = () => {
-    if (window.beTracker && typeof window.beTracker.t === 'function') {
-      window.beTracker.t({ hash: '34e85461985ca391b5fa72323e5fc30b' });
-    }
-  };
-  document.head.appendChild(script);
+  // Metricool disabled pending separate consent and privacy review.
+
 
 
 
