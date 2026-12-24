@@ -47,6 +47,9 @@ for(const filename of pages){
     expectedLanguages.push('dominus-tom1-pl.html','dominus-volume1-pt-br.html');
     if(result.navLanguages.length!==expectedLanguages.length || expectedLanguages.some(h=>!result.navLanguages.includes(h)))bad.push('Language navigation mismatch: '+result.navLanguages.join(','));
     if(!result.canonical?.startsWith('https://dominusbooks.com/'))bad.push('Wrong canonical domain');
+    const languageMenu=page.locator('.premium-languages summary');
+    if(!await languageMenu.isVisible())bad.push('Language navigation control is hidden');
+    else{await languageMenu.click();const choices=await page.locator('nav.lang a').evaluateAll(as=>as.map(a=>{const r=a.getBoundingClientRect();return {width:r.width,height:r.height,left:r.left,right:r.right};}));if(choices.some(r=>r.width<44||r.height<43.5||r.left< -1||r.right>width+1))bad.push('Language navigation has unusable tap targets');await languageMenu.click();}
     if(!result.navVisible)bad.push('Section navigation is hidden');
     if(!result.email)bad.push('Contact email link missing');
     if(filename==='index.html' && !result.allBuy.some(h=>h.includes('amazon.com/dp/B0HM4CLBZ2')))bad.push('English Kindle direct CTA missing from page');
