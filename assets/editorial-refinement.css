@@ -37,3 +37,14 @@
 }
 .premium-home .premium-hero:has(.cinematic-backdrop):before{background-image:none}
 .premium-home .premium-hero:has(.cinematic-backdrop):after{pointer-events:none}
+
+/* Signature styling across localized editions, including preview layouts. */
+.premium-local .premium-hero h1,.premium-local-preview .preview-main .preview-copy h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:.025em;color:#f0e9dc}
+.premium-local .hero-book img,.premium-local-preview .preview-main figure img{border:1px solid #b99a5870;box-shadow:0 24px 65px #000b,0 0 35px #b99a5810}
+.premium-local .premium-hero .lede{max-width:45ch;line-height:1.55;text-wrap:pretty}
+.premium-local .hero-actions .btn,.premium-local-preview .preview-actions .btn{min-height:48px;white-space:normal;text-align:center}
+.premium-local .premium-section-heading h2{font-weight:400;text-wrap:balance}
+.premium-local .premium-section-heading{border-bottom:1px solid #b99a5838;padding-bottom:clamp(18px,3vw,34px)}
+.premium-local a:focus-visible,.premium-local button:focus-visible,.premium-local summary:focus-visible{outline:2px solid #e0d4ba;outline-offset:4px}
+@media(max-width:620px){.premium-local .premium-hero h1{letter-spacing:.01em;font-size:clamp(40px,11vw,68px)}}
+@media(prefers-reduced-motion:reduce){html:has(body.premium-local){scroll-behavior:auto}}
