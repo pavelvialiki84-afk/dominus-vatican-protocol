@@ -24,3 +24,16 @@
 .premium-home #press-feature article a{color:#e0d4ba}
 @media(max-width:740px){.premium-home #press-feature .premium-editorial-grid{grid-template-columns:1fr}}
 @media(max-width:620px){.premium-home .premium-hero h1{letter-spacing:.015em;font-size:clamp(40px,11vw,68px)}}
+
+/* Cinematic background: existing credited photography and fictional concept art. */
+.premium-home .premium-hero .cinematic-backdrop{position:absolute;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+.premium-home .premium-hero .cinematic-backdrop span{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0}
+.premium-home .premium-hero .cinematic-backdrop span:nth-child(1){background-image:linear-gradient(90deg,#090b10ef,#090b1080),url('hero-vatican.webp');opacity:1}
+@media(min-width:741px) and (prefers-reduced-motion:no-preference){
+.premium-home .premium-hero .cinematic-backdrop span:nth-child(2){background-image:linear-gradient(90deg,#090b10ef,#090b1080),url('vatican-library.webp');animation:dominus-background-two 36s infinite}
+.premium-home .premium-hero .cinematic-backdrop span:nth-child(3){background-image:linear-gradient(90deg,#090b10ef,#090b1080),url('illustrations/scene-corridor-noir.webp');animation:dominus-background-three 36s infinite}
+@keyframes dominus-background-two{0%,27.77%,66.66%,100%{opacity:0}33.33%,61.11%{opacity:1}}
+@keyframes dominus-background-three{0%,61.11%,100%{opacity:0}66.66%,94.44%{opacity:1}}
+}
+.premium-home .premium-hero:has(.cinematic-backdrop):before{background-image:none}
+.premium-home .premium-hero:has(.cinematic-backdrop):after{pointer-events:none}
