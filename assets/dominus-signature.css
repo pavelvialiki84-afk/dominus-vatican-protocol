@@ -275,3 +275,8 @@
  .signature-content .premium-brand{font-size:21px;letter-spacing:.09em}
  .signature-content .premium-brand span{font-size:8px}
 }
+
+/* More legible captions over photographic backgrounds and the paper reader. */
+.signature-site .signature-reading .reader-head .fine{color:#6b5b40}
+.signature-site .signature-hero .hero-book figcaption{color:#f4ead7;text-shadow:0 2px 6px #000;background:#101114b8;padding:7px 12px;width:max-content;max-width:100%;margin-inline:auto}
+.signature-site .signature-hero .hero-book figcaption span{color:#ebc98c}
