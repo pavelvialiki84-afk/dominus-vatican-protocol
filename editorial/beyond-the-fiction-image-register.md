@@ -19,3 +19,13 @@ Use authentic photographs and scientific illustrations with traceable provenance
 | Human brain vs AI | NERSC server racks, 4288 × 2848 | Derrick Coetzee | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Front_of_server_racks_at_NERSC.jpg |
 
 These are candidates, not downloaded or visually approved assets. Do not describe the brain model as an MRI or server photography as a depiction of consciousness. Free will article still needs a neuroscience-specific image.
+
+## Archival and scientific sources — 24 December 2026
+
+- Vatican Library, 1855, probably James Anderson, Library of Congress, public domain: https://commons.wikimedia.org/wiki/File:Roma._Biblioteca_Vaticana_-_Anderson._LCCN91783868.jpg
+- Laborans, Compilatio decretorum, 12th century, BEIC/Vatican Library, PD-Art: https://commons.wikimedia.org/wiki/File:Laborans_%E2%80%93_Compilatio_decretorum,_12th-century_%E2%80%93_BEIC_8258888.jpg
+- John Willis Clark, Library of Sixtus IV, 1899, public domain: https://commons.wikimedia.org/wiki/File:Interior_of_the_Library_of_Sixtus_IV_%E2%80%93_On_the_Vatican_Library_of_Sixtus_IV.jpg
+- Dobroš, Vatican Library reading room, 2024, CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:Biblioteca_Vaticana_studovna.jpg
+- Laurens R. Krol, 62-channel EEG trace, 2020, CC0: https://commons.wikimedia.org/wiki/File:EEG_time_series_62_channels.svg — generic EEG, not Libet experiment data.
+
+All five source records checked; original file acquisition, local rights review and publication pending.
