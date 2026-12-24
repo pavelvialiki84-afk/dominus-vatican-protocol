@@ -66,12 +66,18 @@ async function setup(context,file,opening){
 
    await scroll(page,'qaFirst');await scroll(page,'qaLast');
    assert.deepEqual(await reading(page),[]);
+   // A real retailer href must not emit anything before consent. Use a blocked navigation.
+   const retail=await page.locator('a[href*="amazon."],a[href*="play.google.com/store/books"],a[href*="bol.com/"][href*="/p/"]').first().getAttribute('href');
+   const retailerEvent=()=>page.evaluate(()=>Array.from(window.dataLayer||[]).filter(e=>e[0]==='event'&&['dominus_amazon_click','dominus_store_click','dominus_preview_click'].includes(e[1])));
+   const clickRetail=()=>page.evaluate(href=>{const a=Array.from(document.querySelectorAll('a[href]')).find(el=>el.getAttribute('href')===href);a.addEventListener('click',e=>e.preventDefault(),{once:true});a.click();},retail);
+   await clickRetail();assert.equal((await retailerEvent()).length,0);
    // Denial then allow, while no reading has been measured.
    await click(page,deny);
    assert(await page.locator('#dominus-ga-panel').isHidden());
    assert.equal(await page.locator('script[src*="googletagmanager.com/gtag/js"]').count(),0);
    await scroll(page,'qaFirst');assert.deepEqual(await reading(page),[]);
    await click(page,settings);await click(page,allow);
+   await clickRetail();assert.equal((await retailerEvent()).length,1,file+' retailer event after consent');
    await scroll(page,'qaFirst');
    await page.waitForFunction(()=>Array.from(window.dataLayer||[]).some(e=>e[0]==='event'&&e[1]==='dominus_sample_visible'));
    await scroll(page,'qaLast');
@@ -79,7 +85,7 @@ async function setup(context,file,opening){
    await scroll(page,'qaFirst');await scroll(page,'qaLast');
    assert.deepEqual(await reading(page),[['dominus_sample_visible',lang],['dominus_sample_end_visible',lang]]);
    // Revoke and re-enable on the same page: no duplicate events.
-   await click(page,settings);await click(page,deny);await scroll(page,'qaFirst');
+   await click(page,settings);await click(page,deny);await clickRetail();assert.equal((await retailerEvent()).length,1,file+' retailer event after revocation');await scroll(page,'qaFirst');
    await click(page,settings);await click(page,allow);await scroll(page,'qaLast');
    assert.equal((await reading(page)).length,2);
    // Remember a declined choice after navigation; offer settings for later changes.

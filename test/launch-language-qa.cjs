@@ -14,7 +14,7 @@ module.exports = async function checkLaunchRoutes(b, base) {
   const page=await catalog.goto(origin+'/'+file);
   assert.equal(page.status(),200);
   assert.equal(link,file+'#sample');
-  assert.equal(await catalog.locator('a[href="#sample"]').count(),1);
+  assert.equal(await catalog.locator('.premium-hero .hero-actions a[href="#sample"]').count(),1);
   assert.equal(await catalog.locator('#sample [data-reading]').count(),1);
  }
  await catalog.close();
@@ -60,9 +60,10 @@ module.exports = async function checkLaunchRoutes(b, base) {
         assert.equal((await pdf.body()).subarray(0, 5).toString('ascii'), '%PDF-');
       }
       assert.ok(await page.locator('img').evaluate(async img=>{await img.decode(); return img.naturalWidth>0}));
+      await page.locator('.premium-languages summary').click();
       const geometry = await page.evaluate(() => ({
         width: innerWidth, scroll: document.documentElement.scrollWidth,
-        nav: [...document.querySelectorAll('.preview-header nav a')].map(a => {
+        nav: [...document.querySelectorAll('.premium-languages a[lang]')].map(a => {
           const r = a.getBoundingClientRect();
           return {lang: a.lang, left: r.left, right: r.right, width: r.width, height: r.height};
         })
@@ -75,7 +76,9 @@ module.exports = async function checkLaunchRoutes(b, base) {
           link.width >= 43.5 && link.height >= 43.5,
           filename+' language link '+link.lang+' does not fit at '+width+'px: '+JSON.stringify(link));
       }
-      assert.equal(await page.locator('a[aria-current=page]').getAttribute('lang'),lang);
+      assert.equal(await page.locator('.premium-languages a[aria-current=page]').getAttribute('lang'),lang);
+      await page.locator('.premium-languages summary').press('Escape');
+      assert.equal(await page.locator('.premium-languages').getAttribute('open'),null);
       await page.locator('.preview-actions a[href^="editions.html"]').click();
       await page.waitForURL(origin+'/editions.html#language-editions');
       assert.ok(await page.locator('#language-editions').count());
@@ -85,7 +88,8 @@ module.exports = async function checkLaunchRoutes(b, base) {
     await page.keyboard.press('Tab');
     assert.equal(await page.locator(':focus').getAttribute('href'),'#preview-main');
     const other=languages.find(l=>l[0]!==lang);
-    await page.getByRole('navigation').locator('a[lang="'+other[0]+'"]').click();
+    await page.locator('.premium-languages summary').click();
+    await page.locator('.premium-languages a[lang="'+other[0]+'"]').click();
     await page.waitForURL(origin+'/'+other[1]);
   }
   await page.close();

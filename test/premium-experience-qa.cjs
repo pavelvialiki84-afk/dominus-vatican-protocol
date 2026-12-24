@@ -17,7 +17,7 @@ const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'applicat
 (async()=>{
  const browser=await chromium.launch();
  try{
-  for(const width of [390,1280]){
+  for(const width of [320,390,1280]){
    const context=await browser.newContext({viewport:{width,height:844},reducedMotion:'reduce',serviceWorkers:'block'});
    await context.route('**/*',async route=>{
     const u=new URL(route.request().url());
@@ -48,7 +48,7 @@ const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'applicat
     assert(await langs.locator('a[lang="es"]').isVisible(),file+' dropdown');
     await langs.locator('summary').press('Escape');
     assert.equal(await langs.getAttribute('open'),null,file+' keyboard close');
-    if(width===390){
+    if(width<=390){
      const mobile=page.locator('.premium-mobile-nav');
      await mobile.locator('summary').click();
      assert(await mobile.locator('a').first().isVisible(),file+' mobile menu');
@@ -57,6 +57,10 @@ const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'applicat
     }
     const primary=page.locator('.premium-hero .hero-actions a,.preview-main .preview-actions a').first();
     assert(await primary.isVisible(),file+' visible reading action');
+    if(width===390||width===1280){
+      fs.mkdirSync(path.join(root,'test/screenshots'),{recursive:true});
+      await page.screenshot({path:path.join(root,'test/screenshots','premium-'+file.replace('.html','')+'-'+width+'.png')});
+    }
     console.log(JSON.stringify({file,width,...info}));
     await page.close();
    }

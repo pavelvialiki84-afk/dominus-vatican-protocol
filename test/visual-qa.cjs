@@ -24,7 +24,7 @@ for(const filename of pages){
       const box=el=>{const b=el.getBoundingClientRect();return {x:b.x,y:b.y,width:b.width,height:b.height,right:b.right,bottom:b.bottom}};
       const select=s=>Array.from(document.querySelectorAll(s)).map(box);
       const images=Array.from(document.querySelectorAll('.gallery img,.story-reel__frame img,.cast-film img,.dossier-portrait img,.book-cover-image'));
-      return {viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,gallery:select('.gallery > .visual'),cast:select('.cast-film > figure'),dossiers:select('#characters .character-grid > article'),brokenImages:images.filter(i=>!i.complete||i.naturalWidth===0).map(i=>i.getAttribute('src')),imageSizes:images.map(i=>({src:i.getAttribute('src'),width:i.naturalWidth,height:i.naturalHeight})),bookCover:select('.book-cover-image'),portraitSources:Array.from(document.querySelectorAll('.cast-film img,.dossier-portrait img')).map(i=>i.getAttribute('src')),sceneSources:Array.from(document.querySelectorAll('.gallery > .visual.illustrated img,.world-feature-card img,.story-reel__frame img')).map(i=>i.getAttribute('src')),allBuy:Array.from(document.querySelectorAll('a[href*="amazon."]')).map(a=>a.getAttribute('href')),heroBuy:Array.from(document.querySelectorAll('.hero .buttons a')).map(a=>a.getAttribute('href')),printBuy:Array.from(document.querySelectorAll('#edition .market a')).map(a=>a.getAttribute('href')),mobileBuy:document.querySelector('.mobile-buy-link')?.getAttribute('href'),navLanguages:Array.from(document.querySelectorAll('nav.lang a')).map(a=>a.getAttribute('href')),navVisible:Array.from(document.querySelectorAll('nav.toplinks a')).every(a=>getComputedStyle(a).display!=='none'&&a.getBoundingClientRect().height>0),email:!!document.querySelector('a[href="mailto:contact@dominusbooks.com"]'),canonical:document.querySelector('link[rel="canonical"]')?.href,styles: getComputedStyle(document.querySelector('.gallery')).gridTemplateColumns};
+      return {viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,gallery:select('.gallery > .visual'),cast:select('.cast-film > figure'),dossiers:select('#characters .character-grid > article'),brokenImages:images.filter(i=>!i.complete||i.naturalWidth===0).map(i=>i.getAttribute('src')),imageSizes:images.map(i=>({src:i.getAttribute('src'),width:i.naturalWidth,height:i.naturalHeight})),bookCover:select('.book-cover-image'),portraitSources:Array.from(document.querySelectorAll('.cast-film img,.dossier-portrait img')).map(i=>i.getAttribute('src')),sceneSources:Array.from(document.querySelectorAll('.gallery > .visual.illustrated img,.world-feature-card img,.story-reel__frame img')).map(i=>i.getAttribute('src')),allBuy:Array.from(document.querySelectorAll('a[href*="amazon."]')).map(a=>a.getAttribute('href')),heroBuy:Array.from(document.querySelectorAll('.premium-hero .hero-actions a')).map(a=>a.getAttribute('href')),printBuy:Array.from(document.querySelectorAll('#edition .market a')).map(a=>a.getAttribute('href')),mobileBuy:document.querySelector('.mobile-buy-link')?.getAttribute('href'),navLanguages:Array.from(document.querySelectorAll('nav.lang a')).map(a=>a.getAttribute('href')),navVisible:Array.from(document.querySelectorAll('nav.toplinks a')).every(a=>getComputedStyle(a).display!=='none'&&a.getBoundingClientRect().height>0),email:!!document.querySelector('a[href="mailto:contact@dominusbooks.com"]'),canonical:document.querySelector('link[rel="canonical"]')?.href,styles: getComputedStyle(document.querySelector('.gallery')).gridTemplateColumns};
     });
     if(result.documentWidth>width+3)bad.push('Horizontal overflow '+result.documentWidth);
     const expectedGalleryCount=filename==='index.html'?3:6;
@@ -42,17 +42,18 @@ for(const filename of pages){
       }
     }
     if(result.heroBuy.length<2)bad.push('Hero missing sample/purchase actions');
+    if(filename==='index.html'&&(!result.heroBuy.includes('editions.html#language-editions')||!result.heroBuy.includes('editions.html#free-reading')))bad.push('Home hero sample/catalogue route missing');
     const expectedLanguages=['./','dominus-band1-de.html','dominus-volume1-fr.html','dominus-volume1-it.html','dominus-volumen1-es.html','dominus-kniga1-ru.html','dominus-deel1-nl.html'];
-    if(filename==='index.html')expectedLanguages.push('dominus-tom1-pl.html','dominus-volume1-pt-br.html');
+    expectedLanguages.push('dominus-tom1-pl.html','dominus-volume1-pt-br.html');
     if(result.navLanguages.length!==expectedLanguages.length || expectedLanguages.some(h=>!result.navLanguages.includes(h)))bad.push('Language navigation mismatch: '+result.navLanguages.join(','));
     if(!result.canonical?.startsWith('https://dominusbooks.com/'))bad.push('Wrong canonical domain');
     if(!result.navVisible)bad.push('Section navigation is hidden');
     if(!result.email)bad.push('Contact email link missing');
     if(filename==='index.html' && !result.allBuy.some(h=>h.includes('amazon.com/dp/B0HM4CLBZ2')))bad.push('English Kindle direct CTA missing from page');
-    if(filename==='dominus-band1-de.html' && !result.heroBuy.some(h=>h.includes('amazon.de/dp/B0HRM5NLBY')))bad.push('German Kindle direct CTA missing');
+    if(filename==='dominus-band1-de.html' && (!result.heroBuy.includes('#sample')||!result.heroBuy.includes('#edition')||!result.printBuy.some(h=>h.includes('amazon.de/dp/B0HRM5NLBY'))))bad.push('German sample-to-Kindle purchase route missing');
     if(filename==='dominus-band1-de.html' && !result.printBuy?.some(h=>h.includes('amazon.de/dp/B0HRQMHRW4')))bad.push('Published German paperback link missing');
     if(filename==='dominus-band1-de.html' && !result.printBuy?.some(h=>h.includes('amazon.de/dp/B0HRQT4453')))bad.push('Published German hardcover link missing');
-    if(filename==='dominus-volume1-fr.html' && !result.heroBuy.some(h=>h.includes('amazon.fr/dp/B0HRS1TDS6')))bad.push('Confirmed French Kindle direct CTA missing');
+    if(filename==='dominus-volume1-fr.html' && (!result.heroBuy.includes('#sample')||!result.heroBuy.includes('#edition')||!result.printBuy.some(h=>h.includes('amazon.fr/dp/B0HRS1TDS6'))))bad.push('French sample-to-Kindle purchase route missing');
     if(filename==='dominus-volume1-fr.html' && !result.printBuy.some(h=>h.includes('amazon.fr/dp/B0HRSBN5VV')))bad.push('Confirmed French paperback direct CTA missing');
     if(width<=680 && !result.mobileBuy)bad.push('Mobile purchase CTA missing');
     const expectedPortraits=['portrait-salvatore-realistic.webp','portrait-rafael-realistic.webp','portrait-luiza-realistic.webp'];
@@ -180,6 +181,9 @@ for(const [file,count,store] of [
 }
 await browser.close();
 if(failures){console.error('Responsive gallery audit failed, issues: '+failures);process.exit(1);}
-console.log('PASS: original layout and reader journeys plus PL/PT-BR prelaunch routes.');
+console.log('PASS: original layout and reader journeys plus PL/PT-BR routes.');
+// Run the current nine-language premium and consent regressions on the same runner.
+const {execFileSync}=require('node:child_process');
+for(const script of ['premium-experience-qa.cjs','reading-consent-qa.cjs'])execFileSync(process.execPath,[require('node:path').join(__dirname,script)],{stdio:'inherit',timeout:12*60*1000});
 })().catch(e=>{console.error(e);process.exit(1)});
 

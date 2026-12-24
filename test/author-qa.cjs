@@ -20,7 +20,7 @@
           title:document.title,
           headline:document.querySelector('.author-hero h1')?.textContent.trim(),
           canonical:document.querySelector('link[rel="canonical"]')?.getAttribute('href'),
-          availableLang:Array.from(document.querySelectorAll('nav.lang a')).map(a=>a.textContent.trim()),
+          availableLang:Array.from(document.querySelectorAll('nav.lang a[lang], .premium-languages a[lang]')).map(a=>a.lang.toUpperCase()),
           editLinks:Array.from(document.querySelectorAll('.author-editions a')).map(a=>a.getAttribute('href')),
           imageLoaded:!!image?.naturalWidth,
           links:Array.from(document.querySelectorAll('a[href]')).filter(a=>!a.hasAttribute('href')||!a.getAttribute('href')),
