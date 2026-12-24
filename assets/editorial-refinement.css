@@ -48,3 +48,13 @@
 .premium-local a:focus-visible,.premium-local button:focus-visible,.premium-local summary:focus-visible{outline:2px solid #e0d4ba;outline-offset:4px}
 @media(max-width:620px){.premium-local .premium-hero h1{letter-spacing:.01em;font-size:clamp(40px,11vw,68px)}}
 @media(prefers-reduced-motion:reduce){html:has(body.premium-local){scroll-behavior:auto}}
+
+/* Four-scene cinematic sequence: Rome, archive, mystery, AI concept art. */
+@media(min-width:741px) and (prefers-reduced-motion:no-preference){
+.premium-home .premium-hero .cinematic-backdrop span:nth-child(2){animation:dominus-library-48 48s infinite}
+.premium-home .premium-hero .cinematic-backdrop span:nth-child(3){animation:dominus-corridor-48 48s infinite}
+.premium-home .premium-hero .cinematic-backdrop span:nth-child(4){background-image:linear-gradient(90deg,#090b10ef,#090b1066),url('illustrations/scene-ai-realistic.webp');animation:dominus-ai-48 48s infinite}
+@keyframes dominus-library-48{0%,20.83%,50%,100%{opacity:0}25%,45.83%{opacity:1}}
+@keyframes dominus-corridor-48{0%,45.83%,75%,100%{opacity:0}50%,70.83%{opacity:1}}
+@keyframes dominus-ai-48{0%,70.83%,100%{opacity:0}75%,95.83%{opacity:1}}
+}
