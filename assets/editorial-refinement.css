@@ -25,18 +25,26 @@
 @media(max-width:740px){.premium-home #press-feature .premium-editorial-grid{grid-template-columns:1fr}}
 @media(max-width:620px){.premium-home .premium-hero h1{letter-spacing:.015em;font-size:clamp(40px,11vw,68px)}}
 
-/* Cinematic background: existing credited photography and fictional concept art. */
-.premium-home .premium-hero .cinematic-backdrop{position:absolute;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
-.premium-home .premium-hero .cinematic-backdrop span{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0}
-.premium-home .premium-hero .cinematic-backdrop span:nth-child(1){background-image:linear-gradient(90deg,#090b10ef,#090b1080),url('hero-vatican.webp');opacity:1}
-@media(min-width:741px) and (prefers-reduced-motion:no-preference){
-.premium-home .premium-hero .cinematic-backdrop span:nth-child(2){background-image:linear-gradient(90deg,#090b10ef,#090b1080),url('vatican-library.webp');animation:dominus-background-two 36s infinite}
-.premium-home .premium-hero .cinematic-backdrop span:nth-child(3){background-image:linear-gradient(90deg,#090b10ef,#090b1080),url('illustrations/scene-corridor-noir.webp');animation:dominus-background-three 36s infinite}
-@keyframes dominus-background-two{0%,27.77%,66.66%,100%{opacity:0}33.33%,61.11%{opacity:1}}
-@keyframes dominus-background-three{0%,61.11%,100%{opacity:0}66.66%,94.44%{opacity:1}}
-}
+/* Home only: static fallback, then one decoded image fades above the current scene. */
+.premium-home .premium-hero .cinematic-backdrop{position:absolute;inset:0;z-index:-2;pointer-events:none;overflow:hidden;--scene-shade:linear-gradient(90deg,#090b10f1 0%,#090b10ce 35%,#090b106e 68%,#090b1060 100%)}
+.premium-home .premium-hero .cinematic-backdrop span{position:absolute;inset:0;background-size:cover;background-position:66% 56%;opacity:0;z-index:0;transform:scale(1.025);filter:saturate(.75)}
+.premium-home .premium-hero .cinematic-backdrop span:first-child{background-image:var(--scene-shade),url('hero-vatican.webp');filter:saturate(.58)}
+.premium-home .premium-hero .cinematic-backdrop span[data-scene][style]{background-image:var(--scene-shade),var(--scene-image)}
+.premium-home .premium-hero .cinematic-backdrop:not(.slideshow-ready) span:first-child,
+.premium-home .premium-hero .cinematic-backdrop span.is-current{opacity:1;z-index:1;transform:scale(1)}
+.premium-home .premium-hero .cinematic-backdrop span.is-incoming{opacity:1;z-index:2;transform:scale(1);transition:opacity 1.25s ease-in-out,transform 1.25s ease-out}
 .premium-home .premium-hero:has(.cinematic-backdrop):before{background-image:none}
 .premium-home .premium-hero:has(.cinematic-backdrop):after{pointer-events:none}
+.premium-home #background-motion{min-height:44px}
+@media(max-width:740px){
+ .premium-home .premium-hero .cinematic-backdrop{--scene-shade:linear-gradient(180deg,#090b10ec 0%,#090b10aa 48%,#090b10ad 71%,#090b10f0 100%)}
+ .premium-home .premium-hero .cinematic-backdrop span{background-position:63% center}
+}
+@media(prefers-reduced-motion:reduce){
+ .premium-home .premium-hero .cinematic-backdrop span{transition:none!important;transform:none!important}
+ .premium-home .premium-hero .cinematic-backdrop span:not(:first-child){opacity:0!important}
+ .premium-home .premium-hero .cinematic-backdrop span:first-child{opacity:1!important;z-index:1}
+}
 
 /* Signature styling across localized editions, including preview layouts. */
 .premium-local .premium-hero h1,.premium-local-preview .preview-main .preview-copy h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:.025em;color:#f0e9dc}
@@ -48,13 +56,3 @@
 .premium-local a:focus-visible,.premium-local button:focus-visible,.premium-local summary:focus-visible{outline:2px solid #e0d4ba;outline-offset:4px}
 @media(max-width:620px){.premium-local .premium-hero h1{letter-spacing:.01em;font-size:clamp(40px,11vw,68px)}}
 @media(prefers-reduced-motion:reduce){html:has(body.premium-local){scroll-behavior:auto}}
-
-/* Four-scene cinematic sequence: Rome, archive, mystery, AI concept art. */
-@media(min-width:741px) and (prefers-reduced-motion:no-preference){
-.premium-home .premium-hero .cinematic-backdrop span:nth-child(2){animation:dominus-library-48 48s infinite}
-.premium-home .premium-hero .cinematic-backdrop span:nth-child(3){animation:dominus-corridor-48 48s infinite}
-.premium-home .premium-hero .cinematic-backdrop span:nth-child(4){background-image:linear-gradient(90deg,#090b10ef,#090b1066),url('illustrations/scene-ai-realistic.webp');animation:dominus-ai-48 48s infinite}
-@keyframes dominus-library-48{0%,20.83%,50%,100%{opacity:0}25%,45.83%{opacity:1}}
-@keyframes dominus-corridor-48{0%,45.83%,75%,100%{opacity:0}50%,70.83%{opacity:1}}
-@keyframes dominus-ai-48{0%,70.83%,100%{opacity:0}75%,95.83%{opacity:1}}
-}

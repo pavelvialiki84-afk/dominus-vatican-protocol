@@ -113,6 +113,103 @@ const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'applicat
    await catalogue.close();
    await context.close();
   }
+
+  // Homepage slideshow: test live image decoding and the actual opacity of all
+  // layers, not a timer or a mocked class. Use the same offline site routing.
+  const sceneSelector='.cinematic-backdrop > span';
+  const frame=page=>page.evaluate(sel=>Array.from(document.querySelectorAll(sel)).findIndex(el=>el.classList.contains('is-current')),sceneSelector);
+  const waitFrame=(page,n)=>page.waitForFunction(({sel,n})=>document.querySelectorAll(sel)[n]?.classList.contains('is-current'),{sel:sceneSelector,n},{timeout:15000});
+  const assertFrame=async(page,n)=>{
+   const layers=await page.locator(sceneSelector).evaluateAll(els=>els.map(el=>({opacity:getComputedStyle(el).opacity,background:getComputedStyle(el).backgroundImage})));
+   assert.equal(layers[n].opacity,'1','active scene remains fully opaque');
+   assert(layers[n].background.includes('.webp'),'active scene has an image');
+   assert.equal(layers.filter(x=>x.opacity==='1').length,1,'only the active scene is opaque');
+  };
+  const makeHome=async(opts={})=>{
+   const context=await browser.newContext({viewport:{width:1280,height:844},serviceWorkers:'block',...opts});
+   await context.route('**/*',async route=>{
+    const u=new URL(route.request().url());
+    if(u.hostname!=='dominusbooks.com')return route.abort();
+    const target=path.resolve(root,'.'+decodeURIComponent(u.pathname==='/'?'/index.html':u.pathname));
+    if(!target.startsWith(root+path.sep)||!fs.existsSync(target)||!fs.statSync(target).isFile())return route.fulfill({status:404,body:'Not found'});
+    return route.fulfill({status:200,contentType:mime[path.extname(target)]||'application/octet-stream',body:fs.readFileSync(target)});
+   });
+   const page=await context.newPage();
+   const errors=[];
+   page.on('pageerror',err=>errors.push(err.message));
+   return {context,page,errors};
+  };
+  const openHome=page=>page.goto('https://dominusbooks.com/index.html?qa=slideshow',{waitUntil:'load'});
+  const ctaBox=page=>page.locator('.signature-hero .hero-actions').boundingBox();
+  const stableBox=(a,b)=>{for(const key of ['x','y','width','height'])assert(Math.abs(a[key]-b[key])<=2,'hero CTA geometry changed: '+key)};
+  await Promise.all([
+   (async()=>{
+    const {context,page,errors}=await makeHome();
+    try{
+     await openHome(page);
+     const control=page.locator('#background-motion');
+     assert.equal(await control.innerText(),'Pause slideshow');
+     const start=await ctaBox(page);
+     for(const n of [1,2,3,0]){
+      await waitFrame(page,n);await assertFrame(page,n);stableBox(start,await ctaBox(page));
+      if(n===3)await page.screenshot({path:path.join(root,'test/screenshots/home-slideshow-desktop-ai.png')});
+     }
+     await control.click();
+     assert.equal(await control.innerText(),'Play slideshow');
+     await page.waitForTimeout(6900);assert.equal(await frame(page),0,'manual pause');
+     await control.click();await waitFrame(page,1);await assertFrame(page,1);
+     assert.deepEqual(errors,[]);
+     console.log('PASS: desktop slideshow full loop, stable CTA, pause and resume.');
+    }finally{await context.close()}
+   })(),
+   (async()=>{
+    const {context,page,errors}=await makeHome({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1});
+    try{
+     await openHome(page);
+     const control=page.locator('#background-motion');
+     assert.equal(await control.innerText(),'Pause slideshow');
+     assert(await control.isVisible(),'mobile pause control');
+     const start=await ctaBox(page);
+     await waitFrame(page,1);await assertFrame(page,1);stableBox(start,await ctaBox(page));
+     await waitFrame(page,2);await assertFrame(page,2);stableBox(start,await ctaBox(page));
+     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2),'mobile slideshow overflow');
+     await page.screenshot({path:path.join(root,'test/screenshots/home-slideshow-mobile-corridor.png')});
+     await page.evaluate(()=>document.querySelector('#official-videos').scrollIntoView({behavior:'instant'}));
+     await page.waitForTimeout(6900);assert.equal(await frame(page),2,'offscreen pause');
+     await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+     await waitFrame(page,3);await assertFrame(page,3);
+     assert.deepEqual(errors,[]);
+     console.log('PASS: mobile slideshow, stable CTA, offscreen pause and resume.');
+    }finally{await context.close()}
+   })(),
+   (async()=>{
+    const {context,page,errors}=await makeHome({viewport:{width:390,height:844},reducedMotion:'reduce'});
+    try{
+     await openHome(page);await page.waitForTimeout(6900);
+     assert.equal(await frame(page),0);await assertFrame(page,0);
+     assert.equal(await page.locator('#background-motion').isVisible(),false);
+     assert.deepEqual(errors,[]);
+     console.log('PASS: reduced-motion preference preserves static Rome image.');
+    }finally{await context.close()}
+   })(),
+   (async()=>{
+    const {context,page}=await makeHome({viewport:{width:390,height:844},javaScriptEnabled:false});
+    try{
+     await openHome(page);await assertFrame(page,0);
+     assert.equal(await page.locator('#background-motion').isVisible(),false);
+     console.log('PASS: no JavaScript static fallback.');
+    }finally{await context.close()}
+   })(),
+   (async()=>{
+    const {context,page}=await makeHome({viewport:{width:390,height:844}});
+    try{
+     await page.addInitScript(()=>Object.defineProperty(navigator,'connection',{value:{saveData:true},configurable:true}));
+     await openHome(page);assert.equal(await page.locator('#background-motion').innerText(),'Play slideshow');
+     await page.waitForTimeout(6900);assert.equal(await frame(page),0);await assertFrame(page,0);
+     console.log('PASS: data saver disables autoplay.');
+    }finally{await context.close()}
+   })()
+  ]);
  }finally{await browser.close()}
  console.log('PASS: premium nine-language navigation, hero imagery, keyboard controls, responsive layout, catalogue navigation and laboratory load diagnostics.');
 })().catch(err=>{console.error(err);process.exit(1)});
