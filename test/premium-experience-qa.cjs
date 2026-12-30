@@ -64,8 +64,55 @@ const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'applicat
     console.log(JSON.stringify({file,width,...info}));
     await page.close();
    }
+   // Catalogue: verify the current two-action mobile rail and its desktop alternative.
+   // This is a local Chromium layout/interaction test, NOT a real iOS/Android session.
+   const catalogue=await context.newPage();
+   await catalogue.goto('https://dominusbooks.com/editions.html?qa=1',{waitUntil:'load'});
+   assert.equal(await catalogue.locator('#language-editions .edition-card').count(),9,'catalogue nine cards');
+   assert.equal(await catalogue.locator('#free-reading .market a').count(),9,'catalogue nine samples');
+   const geometry=await catalogue.evaluate(()=>{
+    const rail=document.querySelector('.catalogue-actions');
+    const rect=rail.getBoundingClientRect();
+    const actions=Array.from(rail.querySelectorAll('a')).map(a=>{
+     const b=a.getBoundingClientRect();
+     const hit=document.elementFromPoint(b.x+b.width/2,b.y+b.height/2);
+     return {height:b.height,width:b.width,left:b.left,right:b.right,clickable:a===hit||a.contains(hit)};
+    });
+    return {visible:getComputedStyle(rail).display!=='none',left:rect.left,right:rect.right,
+     height:rect.height,bottom:rect.bottom,viewportWidth:document.documentElement.clientWidth,
+     viewportHeight:innerHeight,documentWidth:document.documentElement.scrollWidth,
+     paddingBottom:parseFloat(getComputedStyle(document.body).paddingBottom)||0,actions};
+   });
+   assert(geometry.documentWidth<=geometry.viewportWidth+2,'catalogue horizontal overflow '+JSON.stringify(geometry));
+   const mobileWidth=width<=680;
+   assert.equal(geometry.visible,mobileWidth,'catalogue rail breakpoint');
+   const books=mobileWidth?catalogue.locator('.catalogue-actions a[href="#language-editions"]'):catalogue.locator('.premium-desktop-nav a[href="#language-editions"]');
+   const samples=mobileWidth?catalogue.locator('.catalogue-actions a[href="#free-reading"]'):catalogue.locator('.premium-desktop-nav a[href="#free-reading"]');
+   if(mobileWidth){
+    assert(geometry.left>=-1&&geometry.right<=geometry.viewportWidth+1&&geometry.bottom<=geometry.viewportHeight+1,'rail outside viewport');
+    assert(geometry.paddingBottom>=geometry.height-1,'insufficient footer clearance');
+    assert(geometry.actions.length===2&&geometry.actions.every(a=>a.clickable&&a.height>=44&&a.width>0&&a.left>=0&&a.right<=geometry.viewportWidth+1),'rail touch targets '+JSON.stringify(geometry));
+   }
+   await books.click();
+   assert.equal(new URL(catalogue.url()).hash,'#language-editions','books destination');
+   const storeLink=catalogue.locator('#edition-en a[href="https://www.amazon.com/dp/B0HM4CLBZ2"]');
+   await storeLink.evaluate(a=>a.scrollIntoView({block:'center',behavior:'instant'}));
+   assert(await storeLink.evaluate(a=>{const b=a.getBoundingClientRect();const hit=document.elementFromPoint(b.x+b.width/2,b.y+b.height/2);return a===hit||a.contains(hit);}), 'catalogue retailer link obscured');
+   await samples.click();
+   assert.equal(new URL(catalogue.url()).hash,'#free-reading','sample destination');
+   const sampleLink=catalogue.locator('#free-reading a[lang="en"]');
+   await sampleLink.evaluate(a=>a.scrollIntoView({block:'center',behavior:'instant'}));
+   assert(await sampleLink.evaluate(a=>{const b=a.getBoundingClientRect();const hit=document.elementFromPoint(b.x+b.width/2,b.y+b.height/2);return a===hit||a.contains(hit);}), 'catalogue sample link obscured');
+   if(mobileWidth){
+    await catalogue.evaluate(()=>window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'}));
+    assert(await catalogue.locator('footer a[href="analytics-privacy.html#en"]').evaluate(a=>{const b=a.getBoundingClientRect();const hit=document.elementFromPoint(b.x+b.width/2,b.y+b.height/2);return a===hit||a.contains(hit);}), 'catalogue footer privacy link obscured by rail');
+   }
+   fs.mkdirSync(path.join(root,'test/screenshots'),{recursive:true});
+   await catalogue.screenshot({path:path.join(root,'test/screenshots','catalogue-'+width+'.png')});
+   console.log(JSON.stringify({file:'editions.html',width,status:'PASS',check:'catalogue navigation, retailer/sample visibility and rail clearance',geometry}));
+   await catalogue.close();
    await context.close();
   }
  }finally{await browser.close()}
- console.log('PASS: premium nine-language navigation, hero imagery, keyboard controls, responsive layout and laboratory load diagnostics.');
+ console.log('PASS: premium nine-language navigation, hero imagery, keyboard controls, responsive layout, catalogue navigation and laboratory load diagnostics.');
 })().catch(err=>{console.error(err);process.exit(1)});
