@@ -2,7 +2,7 @@
   'use strict';
   const productionHosts = ['dominusbooks.com', 'www.dominusbooks.com'];
   if (!productionHosts.includes(location.hostname)) return;
-  if (new URLSearchParams(location.search).get('qa') === '1') return;
+  const qaMode = new URLSearchParams(location.search).get('qa') === '1';
   if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true) return;
   if (window.dominusAnalyticsLoaded) return;
   window.dominusAnalyticsLoaded = true;
@@ -26,10 +26,38 @@
     window.dataLayer = window.dataLayer || [];
     gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
     gtag('js',new Date());
-    gtag('config',measurementId,{allow_google_signals:false,allow_ad_personalization_signals:false});
+    const query = new URLSearchParams(location.search);
+    const campaign = {
+      campaign_source: query.get('utm_source') || undefined,
+      campaign_medium: query.get('utm_medium') || undefined,
+      campaign_name: query.get('utm_campaign') || undefined,
+      campaign_id: query.get('utm_id') || undefined,
+      campaign_term: query.get('utm_term') || undefined,
+      campaign_content: query.get('utm_content') || undefined
+    };
+    gtag('config',measurementId,{
+      allow_google_signals:false,
+      allow_ad_personalization_signals:false,
+      send_page_view:!qaMode,
+      ...(qaMode ? {debug_mode:true} : {}),
+      ...campaign
+    });
     const tag=document.createElement('script');
     tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+measurementId;
     document.head.appendChild(tag);
+    if (qaMode) {
+      gtag('event','dominus_qa_test',{
+        qa_mode:true,
+        page_location:location.origin+location.pathname,
+        page_title:document.title,
+        utm_source:query.get('utm_source') || '(not set)',
+        utm_medium:query.get('utm_medium') || '(not set)',
+        utm_campaign:query.get('utm_campaign') || '(not set)',
+        utm_id:query.get('utm_id') || '(not set)',
+        utm_term:query.get('utm_term') || '(not set)',
+        utm_content:query.get('utm_content') || '(not set)'
+      });
+    }
   }
   const translations={
     en:['Analytics settings','Allow optional Google Analytics to measure reading and store clicks?','Allow','Decline'],
@@ -101,7 +129,7 @@
   // Send custom funnel events only after consent.
   const language = document.documentElement.lang || 'en';
   const emit = (event, fields = {}) => {
-    if (consent === 'yes' && gaLoaded) gtag('event', event, {book_language: language, ...fields});
+    if (!qaMode && consent === 'yes' && gaLoaded) gtag('event', event, {book_language: language, ...fields});
   };
   const stores = {'bol.com':'bol','kobo.com':'kobo','play.google.com':'google_books','www.kobo.com':'kobo','www.bol.com':'bol','author.today':'author_today'};
   document.addEventListener('click', e => {

@@ -108,6 +108,33 @@ async function setup(context,file,opening){
   assert.equal(await ru.locator('script[src*="googletagmanager.com/gtag/js"]').count(),0);
   assert(await ru.getByRole('button',{name:'Настройки аналитики',exact:true}).isVisible());
   await ru.close();
+
+  // QA mode must load GA4 only after consent, send one marked debug event,
+  // retain UTM values, and suppress normal page_view/funnel events.
+  const qa=await context.newPage();
+  await qa.goto('https://dominusbooks.com/?qa=1&utm_source=jarvis&utm_medium=qa&utm_campaign=ga4_validation',{waitUntil:'domcontentloaded'});
+  await qa.evaluate(()=>localStorage.removeItem('dominus_ga4_consent_v1'));
+  await qa.reload({waitUntil:'domcontentloaded'});
+  assert(await qa.locator('#dominus-ga-panel').isVisible(),'QA mode must still present consent');
+  assert.equal(await qa.locator('script[src*="googletagmanager.com/gtag/js"]').count(),0,'QA must not load GA4 before consent');
+  await click(qa,'Allow');
+  await qa.waitForFunction(()=>Array.from(window.dataLayer||[]).some(e=>e[0]==='event'&&e[1]==='dominus_qa_test'));
+  const qaState=await qa.evaluate(()=>{
+    const entries=Array.from(window.dataLayer||[]);
+    const config=entries.find(e=>e[0]==='config'&&e[1]==='G-21H8XM80CX');
+    const event=entries.find(e=>e[0]==='event'&&e[1]==='dominus_qa_test');
+    return {config:config&&config[2],event:event&&event[2],events:entries.filter(e=>e[0]==='event').map(e=>e[1])};
+  });
+  assert.equal(qaState.config.send_page_view,false,'QA must suppress normal page_view');
+  assert.equal(qaState.config.debug_mode,true,'QA must enable GA4 DebugView');
+  assert.equal(qaState.event.qa_mode,true);
+  assert.equal(qaState.event.utm_source,'jarvis');
+  assert.equal(qaState.event.utm_medium,'qa');
+  assert.equal(qaState.event.utm_campaign,'ga4_validation');
+  assert.deepEqual(qaState.events,['dominus_qa_test'],'QA must suppress normal funnel events');
+  assert.equal(await qa.locator('script[src*="googletagmanager.com/gtag/js"]').count(),1,'GA4 tag must load after consent');
+  console.log('PASS',width,'isolated GA4 QA mode');
+  await qa.close();
   await context.close();
  }
  } finally {await browser.close()}
